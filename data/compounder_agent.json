@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-23T08:22:56+01:00",
+  "generated_at": "2026-11-30T08:17:32+01:00",
   "methodology_version": "7.1",
   "candidates": [
     {
@@ -19,7 +19,7 @@
       "is_new": false,
       "thesis": "Q3 2026 revenue $584.9m (+154% YoY, +49% QoQ), GAAP operating margin 30.6%; Scorpio switches now largest product family. Q4 guidance $730-750m strengthens rack-scale connectivity platform thesis. NVIDIA FY27 Q3 data-center revenue +110% YoY confirms industry demand, not company-specific new orders.",
       "risk": "Hyperscaler concentration, demanding valuation, and execution risk in Scorpio and multiple new product ramps.",
-      "news_classification": "Relevant",
+      "news_classification": "Støj",
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm",
         "https://ir.asteralabs.com/news-releases/news-release-details/astera-labs-reports-second-quarter-2026-financial-results",
@@ -43,7 +43,7 @@
       "is_new": false,
       "thesis": "FY27 Q1 revenue $1.263bn (+136.5% YoY), non-GAAP operating margin 42.3%; Q2 guidance $1.575-1.625bn and second major NPO/CPO win backed by >$5bn purchase commitments create major optical growth visibility. NVIDIA FY27 Q3 data-center revenue +110% YoY confirms industry demand, not company-specific new orders.",
       "risk": "Exceptional growth expectations, optical-capacity expansion, customer concentration, and uncertainty around timing/realization of commitments.",
-      "news_classification": "Relevant",
+      "news_classification": "Støj",
       "sources": [
         "https://www.investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
         "https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Results/default.aspx",
@@ -65,12 +65,13 @@
       "prior_score": 97,
       "score_change": 0,
       "is_new": false,
-      "thesis": "Q3 2026 revenue $5.83bn (+83% YoY), adjusted EPS $3.30 (+109%) and 2027 revenue guidance $40bn (+90% on FY2026 outlook) establish a major AI compute/networking hardware ramp; 2027 adjusted operating margin targeted at 9%.",
+      "thesis": "Q3 2026 revenue $5.83bn (+83% YoY), adjusted EPS $3.30 (+109%) and 2027 revenue guidance $40bn (+90% on FY2026 outlook) establish a major AI compute/networking hardware ramp; 2027 adjusted operating margin targeted at 9%. Dell Q3 24. november understøtter serverefterspørgslen, men dokumenterer ikke CLS-ordrer.",
       "risk": "$3.45bn equity raise, 2027 capex guidance $1.5-2.0bn, customer concentration and low-margin hardware execution; 2027 projections are management guidance, not realized revenue.",
-      "news_classification": "Støj",
+      "news_classification": "Relevant",
       "sources": [
         "https://celestica.gcs-web.com/node/17881",
-        "https://corporate.celestica.com/events/event-details/q3-2026-financial-results-2026-investor-and-analyst-day"
+        "https://corporate.celestica.com/events/event-details/q3-2026-financial-results-2026-investor-and-analyst-day",
+        "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results"
       ]
     },
     {
@@ -137,7 +138,7 @@
       "is_new": false,
       "thesis": "Q3 revenue $526m (+33% YoY), gross profit +92%, Q4 guide $600m; management targets $1.1bn annualized silicon-photonics revenue run rate in Q4 and cites customer agreements extended through 2029. NVIDIA FY27 Q3 data-center revenue +110% YoY confirms industry demand, not company-specific new orders.",
       "risk": "Q3 operating cash flow $185m vs net PP&E spending $191m; foundry expansion is capital intensive, and annualized SiPho run rate is not booked full-year revenue.",
-      "news_classification": "Relevant",
+      "news_classification": "Støj",
       "sources": [
         "https://ir.towersemi.com/news-releases/news-release-details/tower-semiconductor-reports-third-quarter-record-results/",
         "https://ir.towersemi.com/news-releases/news-release-details/tower-semiconductor-announces-record-results-revenue-and",
@@ -271,12 +272,12 @@
       "moat_score": 99,
       "guidance_score": 98,
       "news_score": 100,
-      "prior_score": 90,
-      "score_change": 5,
+      "prior_score": 95,
+      "score_change": 0,
       "is_new": false,
       "thesis": "18 Nov 2026 FY27 H1 revenue €317m (+37% reported), Photonics-SOI ~$125m vs ~$50m prior year; ~$1.2bn capacity reservations backed by deposits; FY27 Photonics-SOI guidance >$300m. Strong AI optical substrate bottleneck evidence.",
       "risk": "FY27 FCF guidance only ~€25m despite H1 €236m boosted by €86m customer deposits; €130m planned capex, RF-SOI cyclicality and ramp costs.",
-      "news_classification": "Teseændrende",
+      "news_classification": "Støj",
       "sources": [
         "https://www.soitec.com/home/group/corporate/newsroom/press-releases/content/2026/11/18/soitec-reports-second-quarter-revenue-and-half-year-results-of-fiscal-year-2027"
       ]
@@ -351,6 +352,51 @@
       ]
     },
     {
+      "ticker": "ONTO",
+      "name": "Onto Innovation",
+      "agent_score": 94,
+      "agent_confidence": 93,
+      "growth_score": 98,
+      "earnings_score": 98,
+      "momentum_score": 88,
+      "capital_flow_score": 87,
+      "moat_score": 94,
+      "guidance_score": 97,
+      "news_score": 98,
+      "prior_score": 90,
+      "score_change": 4,
+      "is_new": false,
+      "thesis": "Forsinket indarbejdelse af Q3-regnskab 9. november: omsætning $410m (+88% YoY), Q4 guidance $430–450m, non-GAAP driftsmargin 33,5–34,5%. Rekord i advanced nodes og packaging.",
+      "risk": "Cyklisk capex, integration og kapitalallokering ved 27% ejerandel i Rigaku; momentum og kapitalflow ikke genmålt.",
+      "news_classification": "Teseændrende",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/704532/000119312526453582/onto-ex99_1.htm"
+      ]
+    },
+    {
+      "ticker": "DELL",
+      "name": "Dell Technologies",
+      "agent_score": 94,
+      "agent_confidence": 88,
+      "growth_score": 99,
+      "earnings_score": 99,
+      "momentum_score": 75,
+      "capital_flow_score": 75,
+      "moat_score": 85,
+      "guidance_score": 99,
+      "news_score": 99,
+      "prior_score": null,
+      "score_change": null,
+      "is_new": true,
+      "thesis": "Q3 FY27 revenue +103%, AI servers +291%, AI backlog $132.3bn; FY27 revenue guidance $202bn. Moden benchmark for AI rack integration.",
+      "risk": "Memory costs, customer financing, hardware competition and order conversion; momentum and capital flow provisional qualitative estimates, not measured flows.",
+      "news_classification": "Teseændrende",
+      "sources": [
+        "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
+        "https://www.reuters.com/business/dell-lifts-annual-forecasts-after-record-quarter-surging-ai-server-demand-2026-11-24/"
+      ]
+    },
+    {
       "ticker": "ASM.AS",
       "name": "ASM International N.V.",
       "agent_score": 93,
@@ -416,50 +462,6 @@
       "sources": [
         "https://latticesemi.gcs-web.com/news-releases/news-release-details/lattice-semiconductor-reports-record-3q26-revenue-118-yoy",
         "https://latticesemi.gcs-web.com/news-releases/news-release-details/lattice-semiconductor-reports-record-2q26-revenue-62-yoy"
-      ]
-    },
-    {
-      "ticker": "ONTO",
-      "name": "Onto Innovation",
-      "agent_score": 90,
-      "agent_confidence": 93,
-      "growth_score": 92,
-      "earnings_score": 94,
-      "momentum_score": 88,
-      "capital_flow_score": 87,
-      "moat_score": 94,
-      "guidance_score": 94,
-      "news_score": 84,
-      "prior_score": 90,
-      "score_change": 0,
-      "is_new": false,
-      "thesis": "AI advanced packaging, HBM and silicon photonics continue driving process-control intensity; backlog above $1B supports visibility.",
-      "risk": "Semiconductor-equipment cyclicality, customer capex timing and premium expectations.",
-      "news_classification": "Støj",
-      "sources": [
-        "https://investors.ontoinnovation.com/news/news-details/2026/Onto-Innovation-Reports-2026-Second-Quarter-Results/default.aspx"
-      ]
-    },
-    {
-      "ticker": "SNOW",
-      "name": "Snowflake",
-      "agent_score": 89,
-      "agent_confidence": 94,
-      "growth_score": 93,
-      "earnings_score": 88,
-      "momentum_score": 94,
-      "capital_flow_score": 95,
-      "moat_score": 93,
-      "guidance_score": 96,
-      "news_score": 82,
-      "prior_score": 89,
-      "score_change": 0,
-      "is_new": false,
-      "thesis": "Product-revenue growth has reaccelerated while AI adoption and operating leverage improve, keeping Snowflake the radar's strongest enterprise-AI software candidate.",
-      "risk": "Premium valuation, stock-based compensation and consumption-model variability.",
-      "news_classification": "Støj",
-      "sources": [
-        "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000033/fy2027q2earnings.htm"
       ]
     }
   ]
