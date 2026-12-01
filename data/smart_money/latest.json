@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T16:05:27.283670+00:00",
-  "as_of": "2026-11-30",
-  "cutoff": "2026-09-02",
+  "generated_at": "2026-12-01T23:04:43.347631+00:00",
+  "as_of": "2026-12-01",
+  "cutoff": "2026-09-03",
   "universe": {
     "1736297": "ALAB",
     "6951": "AMAT",
@@ -21,394 +21,11 @@
     "883241": "SNPS",
     "928876": "TSEM",
     "1046179": "TSM",
+    "731766": "UNH",
     "1674101": "VRT"
   },
   "unmapped": [],
   "filings": [
-    {
-      "cik": 820318,
-      "accession": "0000899140-26-001046",
-      "filed": "2026-09-02",
-      "form": "4/A",
-      "original_filed": "2026-03-09",
-      "owners": {
-        "1741413": "Digirolomo Enrico"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 820318,
-      "accession": "0000899140-26-001047",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1224172": "SKAGGS STEPHEN A"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 820318,
-      "accession": "0000899140-26-001048",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1741413": "Digirolomo Enrico"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 1674101,
-      "accession": "0000950142-26-002483",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1183480": "MONSER EDWARD L"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 936395,
-      "accession": "0001032553-26-000037",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1032553": "SMITH GARY B"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000574",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2114029": "Chuang Juiping"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000575",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113031": "Cao Min"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000576",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113698": "Fang Shu-Hua"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000577",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113710": "Chang Tzonz-Sheng"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000578",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2117998": "Chin Yung-Pei"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000579",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2114030": "Chuang Tzu-Sou"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000580",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113680": "Hou Yung-Chin"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000581",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113771": "He Jun"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000582",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113688": "Jang Syun-Ming"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000583",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113699": "Huang Jen-Chau"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000584",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2114031": "Hsu Kuo-Chin"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000585",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113739": "Lee Chun-Hsien"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000586",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113756": "Lin Chris Horng-Dar"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000587",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2114032": "Lu Lee-Chung"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000588",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2118010": "Wang Ying-Lang"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000589",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113729": "Mii Yuh-Jier"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000590",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113717": "Wei Che-Chia"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000591",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2115263": "Zhang Kevin Xiaoqiang"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000592",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113784": "Wu Shien-Yang"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000593",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113775": "Yoo Chue-San"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000594",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113762": "Yeap Choh Fei"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 883241,
-      "accession": "0001249802-26-000010",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1249802": "DE GEUS AART"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 883241,
-      "accession": "0001615442-26-000005",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1615442": "Ellow Michael"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1835632,
-      "accession": "0001628280-26-060112",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1676204": "Koopmans Chris"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 883241,
-      "accession": "0001652437-26-000008",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1652437": "Kankanwadi Sudhindra"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 883241,
-      "accession": "0001711671-26-000022",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1711671": "LEE JANET"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 883241,
-      "accession": "0001822289-26-000008",
-      "filed": "2026-09-02",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1822289": "Ghazi Sassine"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
     {
       "cik": 1736297,
       "accession": "0001134727-26-000013",
@@ -453,6 +70,18 @@
       "original_filed": null,
       "owners": {
         "1785907": "Archer Edward T."
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000203",
+      "filed": "2026-09-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1321392": "DeVeydt Wayne S"
       },
       "plan_10b5_1": false,
       "rows": []
@@ -2749,6 +2378,186 @@
       "rows": []
     },
     {
+      "cik": 731766,
+      "accession": "0000731766-26-000221",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1645325": "McSweeney Erin"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000222",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2053810": "Noel Timothy John"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000223",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1321392": "DeVeydt Wayne S"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000224",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2067754": "Conway Patrick Hugh"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000225",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1719411": "Gil Kristen"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000226",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1226012": "GARCIA PAUL R"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000227",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1714561": "MONTGOMERY RICE VALERIE MD"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000228",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1180162": "HEMSLEY STEPHEN J"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000229",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2025275": "Zaetta Christopher R"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000230",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1411359": "Gottlieb Scott"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000231",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1706596": "Noseworthy John H"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000232",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1550322": "FLYNN TIMOTHY PATRICK"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000233",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1554088": "Baker Charles D."
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000234",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2117666": "Stankiewicz Dennis Andrew"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000235",
+      "filed": "2026-09-24",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1731814": "MCNABB FREDERICK WILLIAM III"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
       "cik": 1122411,
       "accession": "0000950103-26-014420",
       "filed": "2026-09-24",
@@ -3188,6 +2997,102 @@
       "original_filed": null,
       "owners": {
         "2086800": "Kennedy David Alan"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000246",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1554088": "Baker Charles D."
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000247",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1550322": "FLYNN TIMOTHY PATRICK"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000248",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1226012": "GARCIA PAUL R"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000249",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1719411": "Gil Kristen"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000250",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1411359": "Gottlieb Scott"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000251",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1731814": "MCNABB FREDERICK WILLIAM III"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000252",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1714561": "MONTGOMERY RICE VALERIE MD"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000253",
+      "filed": "2026-10-05",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1706596": "Noseworthy John H"
       },
       "plan_10b5_1": false,
       "rows": []
@@ -5722,6 +5627,18 @@
       "rows": []
     },
     {
+      "cik": 731766,
+      "accession": "0000731766-26-000280",
+      "filed": "2026-11-13",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2053810": "Noel Timothy John"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
       "cik": 1122411,
       "accession": "0000950103-26-017425",
       "filed": "2026-11-13",
@@ -6178,6 +6095,18 @@
           "ownership": "I"
         }
       ]
+    },
+    {
+      "cik": 731766,
+      "accession": "0000731766-26-000284",
+      "filed": "2026-11-23",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1180162": "HEMSLEY STEPHEN J"
+      },
+      "plan_10b5_1": false,
+      "rows": []
     },
     {
       "cik": 820318,
@@ -6826,6 +6755,91 @@
       "rows": []
     },
     {
+      "cik": 820318,
+      "accession": "0000899140-26-001416",
+      "filed": "2026-11-30",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1240386": "PAGLIUCA STEPHEN G"
+      },
+      "plan_10b5_1": false,
+      "rows": [
+        {
+          "line": 0,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "240",
+          "price": "191.5017",
+          "ownership": "I"
+        },
+        {
+          "line": 1,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "720",
+          "price": "192.4183",
+          "ownership": "I"
+        },
+        {
+          "line": 2,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "1601",
+          "price": "193.6799",
+          "ownership": "I"
+        },
+        {
+          "line": 3,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "1460",
+          "price": "194.3099",
+          "ownership": "I"
+        },
+        {
+          "line": 4,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "2134",
+          "price": "195.6062",
+          "ownership": "I"
+        },
+        {
+          "line": 5,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "1935",
+          "price": "196.4180",
+          "ownership": "I"
+        },
+        {
+          "line": 6,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "1600",
+          "price": "197.3550",
+          "ownership": "I"
+        },
+        {
+          "line": 7,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "1320",
+          "price": "198.4091",
+          "ownership": "I"
+        },
+        {
+          "line": 8,
+          "date": "2026-11-25",
+          "security": "Common Stock",
+          "shares": "240",
+          "price": "199.4067",
+          "ownership": "I"
+        }
+      ]
+    },
+    {
       "cik": 928876,
       "accession": "0001976408-26-000984",
       "filed": "2026-11-30",
@@ -6845,6 +6859,42 @@
       "original_filed": null,
       "owners": {
         "2125349": "Shirazi Oren"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 855658,
+      "accession": "0001437749-26-038562",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1756011": "Elashmawi Esam"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 855658,
+      "accession": "0001437749-26-038570",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1992449": "Desale Pravin"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 855658,
+      "accession": "0001437749-26-038578",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1891117": "Feanny Tracy Ann"
       },
       "plan_10b5_1": false,
       "rows": []
