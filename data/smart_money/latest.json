@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T23:04:43.347631+00:00",
-  "as_of": "2026-12-01",
-  "cutoff": "2026-09-03",
+  "generated_at": "2026-12-03T04:14:14.287445+00:00",
+  "as_of": "2026-12-02",
+  "cutoff": "2026-09-04",
   "universe": {
     "1736297": "ALAB",
     "6951": "AMAT",
@@ -26,54 +26,6 @@
   },
   "unmapped": [],
   "filings": [
-    {
-      "cik": 1736297,
-      "accession": "0001134727-26-000013",
-      "filed": "2026-09-03",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1134727": "ALBA MANUEL"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 1736297,
-      "accession": "0001484394-26-000011",
-      "filed": "2026-09-03",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1484394": "Dyckerhoff Stefan A"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 1596532,
-      "accession": "0001596532-26-000222",
-      "filed": "2026-09-03",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1850596": "Breithaupt Chantelle Yvette"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 1408710,
-      "accession": "0001785907-26-000010",
-      "filed": "2026-09-03",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1785907": "Archer Edward T."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
     {
       "cik": 731766,
       "accession": "0000731766-26-000203",
@@ -6864,6 +6816,66 @@
       "rows": []
     },
     {
+      "cik": 820318,
+      "accession": "0000899140-26-001424",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1644651": "ANDERSON JAMES ROBERT"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 820318,
+      "accession": "0000899140-26-001425",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1902257": "Beard Robert P"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 820318,
+      "accession": "0000899140-26-001426",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1661122": "Eng Julie Sheridan"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 820318,
+      "accession": "0000899140-26-001427",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1764515": "Luther Sherri R"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 820318,
+      "accession": "0000899140-26-001428",
+      "filed": "2026-12-01",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1691463": "Mocciaro Ilaria"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
       "cik": 855658,
       "accession": "0001437749-26-038562",
       "filed": "2026-12-01",
@@ -6897,6 +6909,126 @@
         "1891117": "Feanny Tracy Ann"
       },
       "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 820318,
+      "accession": "0000899140-26-001431",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1661122": "Eng Julie Sheridan"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485275",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2157259": "Ankenmann Todd"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485282",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2000585": "Parker Douglas Michael"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485296",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1973208": "Wong Leila"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485302",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1195655": "MIONIS ROBERT"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485309",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1972990": "Chawla Mandeep"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485313",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1807647": "Etienvre Yann L"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485316",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1972963": "Cooper Todd C"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1030894,
+      "accession": "0001193125-26-485319",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2144869": "Dorwart Steven Gregg"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1835632,
+      "accession": "0001628280-26-076881",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1676204": "Koopmans Chris"
+      },
+      "plan_10b5_1": true,
       "rows": []
     }
   ]
