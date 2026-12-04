@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T04:14:14.287445+00:00",
-  "as_of": "2026-12-02",
-  "cutoff": "2026-09-04",
+  "generated_at": "2026-12-04T05:31:31.674081+00:00",
+  "as_of": "2026-12-04",
+  "cutoff": "2026-09-06",
   "universe": {
     "1736297": "ALAB",
     "6951": "AMAT",
@@ -26,107 +26,6 @@
   },
   "unmapped": [],
   "filings": [
-    {
-      "cik": 731766,
-      "accession": "0000731766-26-000203",
-      "filed": "2026-09-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1321392": "DeVeydt Wayne S"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 820318,
-      "accession": "0000899140-26-001054",
-      "filed": "2026-09-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1896118": "Neal-Graves Lisa"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1046179,
-      "accession": "0001046179-26-000596",
-      "filed": "2026-09-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2113698": "Fang Shu-Hua"
-      },
-      "plan_10b5_1": false,
-      "rows": [
-        {
-          "line": 0,
-          "date": "2026-07-02",
-          "security": "Common Shares (2330.TW)",
-          "shares": "1000",
-          "price": "77.09",
-          "ownership": "I"
-        },
-        {
-          "line": 1,
-          "date": "2026-07-02",
-          "security": "Common Shares (2330.TW)",
-          "shares": "1000",
-          "price": "77.09",
-          "ownership": "I"
-        }
-      ]
-    },
-    {
-      "cik": 704532,
-      "accession": "0001259094-26-000005",
-      "filed": "2026-09-04",
-      "form": "4/A",
-      "original_filed": "2026-09-03",
-      "owners": {
-        "1259094": "ROBERTS BRIAN K"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 704532,
-      "accession": "0001259094-26-000007",
-      "filed": "2026-09-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1259094": "ROBERTS BRIAN K"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1633978,
-      "accession": "0001489550-26-000009",
-      "filed": "2026-09-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1489550": "Wupen Yuen"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 704532,
-      "accession": "0002074793-26-000008",
-      "filed": "2026-09-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2074793": "Chen Shirley"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
     {
       "cik": 1674101,
       "accession": "0000950142-26-002513",
@@ -7027,6 +6926,90 @@
       "original_filed": null,
       "owners": {
         "1676204": "Koopmans Chris"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 936395,
+      "accession": "0001032553-26-000052",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1032553": "SMITH GARY B"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1736297,
+      "accession": "0001134727-26-000015",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1134727": "ALBA MANUEL"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 855658,
+      "accession": "0001437749-26-038774",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1560798": "Jensen Mark Edwin"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1596532,
+      "accession": "0001596532-26-000313",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1850596": "Breithaupt Chantelle Yvette"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1596532,
+      "accession": "0001596532-26-000314",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1201938": "TEMPLETON MARK B"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1674101,
+      "accession": "0001628280-26-077115",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1183480": "MONSER EDWARD L"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1736297,
+      "accession": "0001830532-26-000013",
+      "filed": "2026-12-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1830532": "Cota Germaine"
       },
       "plan_10b5_1": true,
       "rows": []
