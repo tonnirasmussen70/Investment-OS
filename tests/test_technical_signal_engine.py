@@ -95,3 +95,27 @@ def test_classification_prefix_is_reproducible():
     d.loc[d.index[280:],"Volume"]=999999
     b=analyze(d.iloc[:280])
     assert (a["score"],a["status"],a["formation"])==(b["score"],b["status"],b["formation"])
+
+def with_close(c):
+    d=bars()
+    d["Close"]=c
+    d["Open"]=c
+    d["High"]=c+1
+    d["Low"]=c-1
+    return d
+
+def test_trend_pullback():
+    c=np.r_[np.linspace(100,400,295),390,385,380,381,390]
+    r=analyze(with_close(c))
+    assert r["formation"]=="Trend Pullback"
+
+def test_momentum_continuation():
+    c=np.r_[np.linspace(100,400,299),399]
+    r=analyze(with_close(c))
+    assert r["formation"]=="Momentum Continuation"
+
+def test_trend_reversal():
+    c=np.r_[np.linspace(400,100,295),101,102,103,104,105]
+    r=analyze(with_close(c))
+    assert r["formation"]=="Trend Reversal"
+    assert r["status"]!="READY"
