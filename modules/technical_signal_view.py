@@ -1,4 +1,6 @@
 import pandas as pd
+from pathlib import Path
+from modules.technical_signal_history import record_observations
 import streamlit as st
 import yfinance as yf
 from modules.technical_signal_engine import analyze
@@ -61,6 +63,10 @@ def render_technical_radar(watchlist):
             results[ticker]=analyze(load_bars(ticker), weights)
         except Exception:
             results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
+    try:
+        record_observations(Path("history/technical_signals.json"), results, weights)
+    except (OSError, ValueError) as exc:
+        st.warning(f"Signalhistorik kunne ikke gemmes: {exc}")
     cols=st.columns(4)
     for col,status in zip(cols,("READY","WATCH","MONITOR","BLOCKED")):
         col.metric(status,sum(r["status"]==status for r in results.values()))
