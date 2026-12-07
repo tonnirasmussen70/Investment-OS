@@ -64,3 +64,16 @@ def test_excel_selection():
     d.loc[1,"Yahoo_Ticker"]="IVN.TO"
     assert len(select_tickers(d)[0])==4
     assert select_tickers(d)[1]
+
+def test_invalid_ohlc():
+    d=bars()
+    d.loc[d.index[-1],"High"]=1.
+    assert analyze(d)["status"]=="BLOCKED"
+
+def test_custom_weights():
+    from modules.technical_signal_engine import WEIGHTS
+    w={k:0 for k in WEIGHTS}
+    w["Trend"]=100
+    r=analyze(bars(),w)
+    assert r["score"]==r["factors"]["Trend"]
+    assert r["status"]!="READY"
