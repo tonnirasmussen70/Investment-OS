@@ -1,96 +1,99 @@
 # Investment OS – Morgenbrief
-Fredag 4. december 2026 · ca. kl. 07 CET
+Mandag 7. december 2026 · kl. 07 CET
 
 ## A. Executive view
-Snapshotet er friskt (8 timer og 21 minutter). Cybersikkerhed fører sektorrotationen, mens amerikanske renter fortsat er høje. Portfolio Health er næsten uændret, og modellen foreslår syv køb for 152.391 kr. uden salg. Dagens prioritet er at afvente arbejdsmarkedsrapporten og kontrollere likviditet og koncentration før yderligere kapitalallokering.
+Snapshotet er verificeret og friskt (ca. 2 timer og 24 minutter). Fredagens amerikanske AI-salg og svage jobrapport præger starten på ugen. Portfolio Health falder til 72,63, mens AI Confidence stiger til 57,74. Modellen foreslår syv køb for 150.993 kr. uden salg. Prioritet: kapitaldisciplin før Fed og CPI.
 
 ## B. Portfolio status
-| KPI | 4/12 | 3/12 (brief) |
+| KPI | 7/12 | 4/12 (tidligere brief) |
 |---|---:|---:|
-| Samlet værdi | 1.213.714 kr. | 1.175.798 kr. |
-| Aktiv værdi | 781.594 kr. | 743.678 kr. |
-| Modelafkast | -0,67 % | -1,83 % |
-| Portfolio Health | 74,41 | 74,85 |
-| AI Confidence | 52,88 | 52,73 |
-| Macro Risk | 58,92 | 59,18 |
+| Samlet værdi | 1.186.809 kr. | 1.213.714 kr. |
+| Aktiv værdi | 754.689 kr. | 781.594 kr. |
+| Modelafkast | -1,58 % | -0,67 % |
+| Portfolio Health | 72,63 | 74,41 |
+| AI Confidence | 57,74 | 52,88 |
+| Macro Risk | 56,70 | 58,92 |
 | Datakvalitet | 100/100 | 100/100 |
 
-Værdien er steget 37.916 kr., men masterfilen er ændret; stigningen er ikke dokumenteret investeringsafkast.
+Værdifald 26.905 kr.; ændret masterfil betyder, at dette ikke er dokumenteret investeringsafkast.
 
-Største aktive vægte: Novo 15,10 %, Danske Bank 8,69 %, Microsoft 7,02 %, bioteknologi 6,31 %, VWCE 6,20 %, Pandora 5,85 %, NKT 5,71 %, AL Sydbank 4,89 %, ASML 4,83 %, Siemens Energy 4,59 %. Novo og bioteknologi udgør tilsammen 21,41 %, danske banker 13,59 %. Direkte vægte før ETF-overlap. Positionsloft i snapshot: 16 %.
+Største aktive positioner: Novo 15,64 %, Danske Bank 9,00 %, 2B70 6,62 %, VWCE 6,36 %, ASML 6,11 %, Pandora 6,06 %, NKT 5,91 %, AL Sydbank 5,07 %, Siemens Energy 4,64 %, VGWD 4,52 %. Novo og bioteknologi samlet 22,26 %, danske banker 14,07 %, før ETF-overlap. Novo er tæt på snapshotets positionsloft på 16 %.
 
-Kilde: [portfolio_snapshot.json](https://github.com/tonnirasmussen70/Investment-OS/blob/main/data/portfolio_snapshot.json). Generated_at: 2026-12-03T22:36:28.570107+01:00. Commit: 753d0b4dcaba99bc5d2274a10279859d619fb814. Portfolio SHA256: b42bbe15995a3e64d2e6340cb3ae52cd985f9a24106adf53f65278eebc8ccf7a.
+Snapshot: generated_at 2026-12-07T04:36:35.341875+01:00; source.commit_sha a2378f6ec4ea05d8085f02321b173c360c6610f5; source.portfolio_file_sha256 b41580c3f499dc51cfdadc59f1fe408d3f7eb69b0918afc95156763bec308ca4; data_quality.score 100. [Kilde](https://github.com/tonnirasmussen70/Investment-OS/blob/main/data/portfolio_snapshot.json).
 
 ## C. Markedsstatus og makro
-Reuters 3/12: S&P 500 +0,06 %, Nasdaq Composite +0,34 %, Dow -0,20 %, STOXX 600 +0,10 %. Dollar steg, olie faldt. Guld steg 2,6 % til ca. 3.756 USD/oz kl. 19.57 CET. IOS 3/12: USA 10Y 5,076 %, 2Y 4,86 %, inflationsforventninger 2,16 %, HY-spread 3,48 %. Brent, WTI, kobber og EUR/USD-niveau: N/A.
-Kilder: [Reuters marked](https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-03/) og [Reuters guld](https://www.reuters.com/world/india/gold-eases-after-rally-focus-shifts-us-payrolls-report-2026-12-03/).
+Fredag 4/12: S&P 500 7.297,07 (-1,5 %), Nasdaq 24.186,78 (-2,4 %), Dow 50.760,79 (-0,8 %), Russell 2000 2.772,90 (-0,2 %). [AP](https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06).
+BLS: novemberbeskæftigelse -6.000, arbejdsløshed 4,0 %. [BLS](https://www.bls.gov/news.release/empsit.nr0.htm).
+IOS 4/12: US10Y 5,022 %, US2Y 4,86 %, inflationsforventninger 2,11 %, HY-spread 3,48 %. Macro Risk fortsat høj.
+Brent 91,63 USD (-1,4 %), WTI 83,15 USD (-1,43 %) fredag. [Reuters](https://www.reuters.com/business/energy/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions-2026-12-04/).
+Guld 3.764,36 USD/oz (-0,7 %) mandag kl. 06.22 CET; dollar stærk, Reuters rapporterer 95 % markedsprissat sandsynlighed for Fed-forhøjelse på 25 bp. [Reuters](https://www.reuters.com/world/india/gold-retreats-over-two-week-high-fed-decision-focus-2026-12-07/).
+Kobber, EUR/USD, europæiske og asiatiske indeks: N/A. Egen analyse: svagere vækst kombineret med høj rente er en udfordring for højt prissatte vækstaktier.
 
 ## D. Sektorrotation – IOS
-| Tema | 1W | 3M | Signal |
-|---|---:|---:|---|
-| Cybersikkerhed | 21,98 % | 44,05 % | Øg |
-| Bioteknologi | 5,44 % | 15,45 % | Øg |
-| Infrastruktur | 7,47 % | 7,01 % | Øg |
-| Forsvar | 12,33 % | 5,49 % | Øg |
-| High Dividend | 3,19 % | 3,84 % | Øg |
-| Halvledere | 15,55 % | -11,72 % | Hold |
-| Clean energy | 10,12 % | -7,70 % | Hold |
-| Mining | 10,35 % | -15,65 % | Hold |
-| Kobberminer | 12,07 % | -23,25 % | Reducer |
-| Uran | 15,52 % | -29,61 % | Reducer |
-| Rare earths | 14,63 % | -30,11 % | Reducer |
+| Tema | 1W | 1M | 3M | Signal |
+|---|---:|---:|---:|---|
+| Cybersikkerhed | 19,55 % | 32,86 % | 46,57 % | Øg |
+| Bioteknologi | 6,23 % | 11,27 % | 17,98 % | Øg |
+| Infrastruktur | 4,83 % | 8,15 % | 5,41 % | Øg |
+| Forsvar | 7,86 % | 10,84 % | 3,88 % | Øg |
+| High Dividend | 2,02 % | 1,77 % | 3,96 % | Øg |
+| Halvledere | 5,91 % | 4,89 % | -17,77 % | Hold |
+| Clean energy | 4,60 % | -2,56 % | -10,85 % | Reducer |
+| Mining | 5,61 % | -2,67 % | -17,77 % | Reducer |
+| Kobberminer | 5,12 % | -8,70 % | -28,25 % | Reducer |
+| Uran | 5,63 % | -0,55 % | -34,92 % | Reducer |
+| Rare earths | 4,98 % | -5,21 % | -34,28 % | Reducer |
 
-Momentum er ikke dokumenterede nettoflows. Cybersikkerhed har stærk trend, men den kraftige acceleration øger risikoen ved at købe efter et kursryk.
+Momentum er ikke dokumenterede nettoflows. Cybersikkerhed har stærk trend, men Risk Score kun 37,98. Infrastruktur har en mere balanceret Risk Score på 94,37.
 
-## E. Porteføljepåvirkning
-SentinelOne offentliggjorde 3/12 omsætning på 314,7 mio. USD (+22 % YoY), ARR 1,276 mia. USD (+21 %) og hævede årsforventningerne til omsætning, justeret driftsresultat og EPS. Det understøtter efterspørgslen efter cybersikkerhed, men beviser ikke, at W1TB er billigt. [Officielt regnskab](https://investors.sentinelone.com/press-releases/news-details/2026/SentinelOne-Announces-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx).
+## E. Porteføljepåvirkning – IOS
+| Selskab | Score | 1W | 3M | Signal |
+|---|---:|---:|---:|---|
+| Danske Bank | 74,28 | 1,74 % | -2,21 % | Øg |
+| Pandora | 70,42 | -3,52 % | 12,69 % | Hold |
+| AL Sydbank | 69,90 | -0,14 % | 3,27 % | Hold |
+| Siemens Energy | 55,45 | 9,11 % | -12,64 % | Hold |
+| Novo | 53,12 | 2,00 % | -1,99 % | Hold |
+| Vestas | 50,84 | 9,27 % | -14,99 % | Hold |
+| Microsoft | 42,58 | -6,99 % | -1,25 % | Reducer |
+| ASML | 32,74 | 3,09 % | -18,53 % | Reducer |
+| NKT | 31,39 | 3,95 % | -16,49 % | Reducer |
+| TSMC | 29,10 | 1,43 % | -16,21 % | Reducer |
+| Celestica | 21,24 | 0,92 % | -34,34 % | Reducer |
 
-| Selskab | Score | 3M | IOS |
-|---|---:|---:|---|
-| Danske Bank | 74,94 | -0,51 % | Øg |
-| AL Sydbank | 67,56 | 2,37 % | Hold |
-| Pandora | 66,44 | 11,36 % | Hold |
-| Siemens Energy | 53,93 | -10,17 % | Hold |
-| Microsoft | 47,11 | 1,03 % | Hold |
-| TSMC | 46,33 | -9,58 % | Hold |
-| Vestas | 45,08 | -15,38 % | Hold |
-| Novo | 38,22 | -3,63 % | Reducer |
-| Celestica | 30,64 | -25,71 % | Reducer |
-| ASML | 29,11 | -15,66 % | Reducer |
-| NKT | 27,43 | -14,94 % | Reducer |
+Egen analyse: Microsofts negative rotation er særlig relevant efter AI-salget. ASML, NKT, TSMC og Celestica er tidlige vendinger, ikke bekræftede køb. Novo forbedres teknisk, men koncentrationen er høj. Nye primære selskabsmeddelelser for beholdningerne er ikke verificeret.
 
-Egen analyse: Siemens Energy (+14 % 1W) og TSMC viser forbedring, men længere trends er negative. Celestica (+19,92 % 1W) er stadig en tidlig vending. Microsoft har negativ rotation. Novo er tæt på positionsloftet. Nye primære selskabsnyheder for disse beholdninger er ikke verificeret.
+## F. Ændringer siden sidste brief
+Sammenlignet med 4/12: Health -1,78 point, Confidence +4,86, Macro Risk -2,22, stopbrud 10 uændret, alarmer 4 til 3, Tighten 1 til 0. Microsoft, TSMC, clean energy og mining skifter Hold til Reducer; Novo skifter Reducer til Hold. Syv modelkøb uændret; kontantbehov falder 1.398 kr.
+Snapshotets egen sammenligning med 6/12 kl. 04.19 viser praktisk talt uændrede scores og ingen ændringer i opportunity-rangering. Tidligere råsnapshot ikke hentet.
+Top ti opportunities: 2B70 95,33; 94VE 91,33; W1TB 91,13; DFEN 90,46; VGWD 84,34; IS3Q 79,43 (Hold); VWCE 77,22; Danske Bank 74,28; Pandora 70,42 (Hold); AL Sydbank 69,90 (Hold).
 
-## F. Ændringer
-Siden gårsdagens brief: Pandora Øg → Hold, TSMC Reducer → Hold, World Quality Øg → Hold. Stopbrud 12 → 10, alarmer 1 → 4, Tighten uændret 1. Købsforslag 8 → 7, kontantbehov 156.500 → 152.391 kr. W1TB-vægt 1,27 → 2,79 %, Danske Bank 7,10 → 8,69 %. Ændringerne kan skyldes masterfilen, ikke kun kurser.
-Snapshotets egen sammenligning med 3/12 kl. 10.00 viser Health +0,85, Confidence +1,10 og TSMC-score +18,42. Tidligere råsnapshot er ikke selvstændigt hentet.
-Opportunities: 2B70 92,74; W1TB 91,16; 94VE 88,65; DFEN 88,24; VGWD 83,59; VWCE 78,64; Danske Bank 74,94; IS3Q 67,68; JEDI 67,67; AL Sydbank 67,56.
+## G. Kalender (CET)
+7/12 kl. 21: amerikansk forbrugerkredit. 8/12 kl. 14.30: produktivitet. 9/12 kl. 20: Fed-beslutning, kl. 20.30 pressekonference. 9/12 efter USA-luk: Broadcom-regnskab, konference kl. 23. 10/12 kl. 14.30: CPI. [Fed](https://www.federalreserve.gov/newsevents/2026-december.htm), [BLS](https://www.bls.gov/schedule/2026/12_sched_list.htm), [Broadcom](https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026).
+Broadcoms AI-ordreudvikling og guidance er centrale for vurderingen af AI-værdikæden.
 
-## G. Kalender
-4/12 kl. 14.30 CET: amerikansk arbejdsmarkedsrapport. 8/12: produktivitet. 9/12: forventet Fed-rentebeslutning ifølge Reuters. 10/12: amerikansk CPI og SentinelOne-investorkonference. Kommende regnskabsdatoer: N/A. [BLS kalender](https://www.bls.gov/schedule/2026/12_sched_list.htm).
-
-## H. Køb / hold / reducer
+## H. Køb/hold/reducer
 Direkte IOS-output: de første fem er decision_queue; alle syv er rebalance.
-| Aktiv | Køb | Modelmålvægt |
-|---|---:|---:|
-| 2B70 | 26.537 kr. | 9,71 % |
-| W1TB | 25.506 kr. | 6,05 % |
-| 94VE | 23.873 kr. | 4,81 % |
-| DFEN | 23.607 kr. | 5,31 % |
-| VGWD | 20.576 kr. | 7,00 % |
-| VWCE | 17.349 kr. | 8,42 % |
-| Danske Bank | 14.943 kr. | 10,60 % |
+| Aktiv | Køb DKK | Vægt nu → mål |
+|---|---:|---|
+| 2B70 | 27.253 | 6,62 → 10,23 % |
+| 94VE | 24.732 | 1,80 → 5,08 % |
+| W1TB | 24.609 | 2,89 → 6,15 % |
+| DFEN | 24.187 | 2,35 → 5,55 % |
+| VGWD | 20.338 | 4,52 → 7,21 % |
+| VWCE | 15.863 | 6,36 → 8,46 % |
+| Danske Bank | 14.010 | 9,00 → 10,86 % |
 
-Samlet 152.391 kr. (19,50 % af aktiv værdi), salg 0 kr. Syv reducer-signaler er blokeret af konfidensgaten: Novo, ASML, NKT, Celestica, uran, kobberminer og rare earths.
+Samlet 150.993 kr. (20,01 % af aktiv værdi), salg 0. Ti reducer-signaler blokeret af konfidensgate: Microsoft, clean energy, mining, ASML, NKT, kobberminer, TSMC, uran, rare earths og Celestica.
 
-Egen vurdering: Jeg er ikke finansiel rådgiver. Afvent den fulde købsrunde. VGWD og VWCE er interessante til diversifikation; W1TB, DFEN og 94VE bør vurderes trinvist. Undlad yderligere koncentration i bioteknologi og danske banker, indtil overlap er afklaret. Gennemgå Novo og stopbrud manuelt. Makromodellen ændrer ikke køb/salg-logikken direkte.
+Egen vurdering: Jeg er ikke finansiel rådgiver. Afvent den samlede købsrunde. Prioritér VGWD, VWCE og infrastruktur til nærmere vurdering; undgå at jage W1TB efter kraftig acceleration. Undlad yderligere sundheds- og bankkoncentration før overlap er afklaret. Gennemgå reducer-signaler og stopbrud manuelt. Makromodellen ændrer ikke køb/salg-logikken direkte.
 
 ## I. Usikkerheder og datakvalitet
-27 positioner, 26 analyserede. 20 udenlandske positioner bruger valutaneutralt DKK-afkast, og 20 bruger Yahoo-kurs × FX som fallback. Fri likviditet, ETF-look-through, sektorloft, minimumshandel og individuelle stopkurser er ikke verificeret. Forskellen på 432.120 kr. mellem samlet og aktiv værdi er ikke dokumenteret likviditet. Ingen Excel-genberegning. Markedsdata er ikke samtidige.
+27 positioner, 26 analyserede. Intern datakvalitet 100/100 er ikke depotafstemning. 20 udenlandske positioner bruger valutaneutralt DKK-afkast, 20 bruger Yahoo-kurs × FX som fallback. Fri likviditet, ETF-look-through, sektorloft, minimumshandel, individuelle stopkurser og faktiske nettoflows: N/A. Forskellen på 432.120 kr. mellem samlet og aktiv værdi er ikke dokumenteret likviditet. Ingen Excel-genberegning. Friskt snapshot er ikke ensbetydende med friske weekendkurser.
 
 ## Dagens tre beslutningspunkter
-1. Afvent jobrapporten kl. 14.30 og kontrollér likviditet før eventuelle køb.
-2. Prioritér diversifikation frem for yderligere sundheds- og bankkoncentration; undgå at jage cybersikkerhed efter kursrykket.
-3. Gennemgå de 10 stopbrud og fire alarmer samt Novo-positionen før weekenden.
+1. Afvent Fed, Broadcom og CPI før større kapitalallokering; verificér likviditet.
+2. Gennemgå Novo, sundhedsoverlap og bankkoncentration samt de 10 stopbrud og tre alarmer.
+3. Prioritér diversifikation og følg Microsofts negative rotation; afvent bekræftelse i AI-hardware.
 
 Ingen handler udført.
