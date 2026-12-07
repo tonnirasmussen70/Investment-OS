@@ -44,8 +44,8 @@ def select_tickers(watchlist):
 def render_technical_radar(watchlist):
     st.subheader("Teknisk Signal Radar")
     st.caption(
-        "Kompakt overblik over tekniske anbefalinger og prisniveauer · "
-        "justerede dagskurser · ingen handelsordrer"
+        "Tekniske signaler pr. aktie · justerede dagskurser · "
+        "prisniveauer er referencepunkter, ikke handelsordrer"
     )
     tickers, notes = select_tickers(watchlist)
     for note in notes:
@@ -58,11 +58,14 @@ def render_technical_radar(watchlist):
         from modules.technical_signal_engine import WEIGHTS
 
         weights = {
-            key: st.number_input(
-                key, min_value=0, max_value=100, value=value,
-                key="radar_weight_" + key,
+            name: st.number_input(
+                name,
+                min_value=0,
+                max_value=100,
+                value=value,
+                key="radar_weight_" + name,
             )
-            for key, value in WEIGHTS.items()
+            for name, value in WEIGHTS.items()
         }
         st.caption("Vægtene normaliseres automatisk og gælder denne session.")
     if not sum(weights.values()):
@@ -75,31 +78,74 @@ def render_technical_radar(watchlist):
             results[ticker] = analyze(load_bars(ticker), weights)
         except Exception:
             results[ticker] = dict(
-                status="BLOCKED", score=None, formation="—",
+                status="BLOCKED",
+                score=None,
+                formation="—",
                 reason="Data kunne ikke hentes eller beregnes",
             )
 
-    recommendations = {
-        "READY": "Købskandidat",
-        "WATCH": "Afvent bekræftelse",
-        "MONITOR": "Overvåg",
-        "NO SIGNAL": "Intet købssignal",
-        "BLOCKED": "Data utilstrækkelige",
+    names = {
+        "ENR.DE": "Siemens Energy",
+        "ENR.XETRA": "Siemens Energy",
+        "NKT.CO": "NKT",
+        "UNH": "UnitedHealth Group",
+        "IVN.TO": "Ivanhoe Mines",
+        "VWS.CO": "Vestas Wind Systems",
+        "MSF.DE": "Microsoft",
     }
-    status_labels = {
-        "READY": "🟢 READY",
-        "WATCH": "🟠 WATCH",
-        "MONITOR": "⚪ MONITOR",
-        "NO SIGNAL": "⚪ NO SIGNAL",
-        "BLOCKED": "🔴 BLOCKED",
+    venues = {
+        ".DE": ("XETRA", "EUR"),
+        ".CO": ("Copenhagen", "DKK"),
+        ".TO": ("Toronto", "CAD"),
+        ".L": ("London", "GBP"),
+        ".AX": ("ASX", "AUD"),
+    }
+    currency_symbols = {
+        "EUR": "€",
+        "DKK": "kr.",
+        "USD": "$",
+        "CAD": "C$",
+        "GBP": "£",
+        "AUD": "A$",
+    }
+    recommendation = {
+        "READY": ("KØBSKANDIDAT", "🟢"),
+        "WATCH": ("OVERVÅG", "🟠"),
+        "MONITOR": ("AFVENT", "⚪"),
+        "NO SIGNAL": ("AFVENT", "⚪"),
+        "BLOCKED": ("DATAFEJL", "🔴"),
+    }
+    formation_names = {
+        "Double Bottom": "Dobbeltbund",
+        "Breakout": "Brud",
+        "Trend Pullback": "Tilbagetrækning i optrend",
+        "Trend Reversal": "Trendvending",
+        "Momentum Continuation": "Fortsættende momentum",
+        "Ingen": "Ingen tydelig formation",
     }
 
-    def price_text(value):
+    def identity(ticker):
+        normalized = ticker.upper()
+        venue, currency = "—", "USD"
+        for suffix, values in venues.items():
+            if normalized.endswith(suffix):
+                venue, currency = values
+                break
+        if normalized in {"ENR.DE", "ENR.XETRA"}:
+            venue, currency = "XETRA", "EUR"
+        elif normalized == "UNH":
+            venue, currency = "NYSE", "USD"
+        elif normalized in {"ABB", "ASML"}:
+            venue, currency = "NYSE/NASDAQ", "USD"
+        return names.get(normalized, normalized), venue, currency
+
+    def price_text(value, currency):
         if value is None or pd.isna(value):
             return "—"
-        return f"{float(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        number = f"{float(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        symbol = currency_symbols.get(currency, currency)
+        return f"{number} {symbol}"
 
-    rows = []
     ranked = sorted(
         results,
         key=lambda ticker: (
@@ -109,6 +155,8 @@ def render_technical_radar(watchlist):
         ),
         reverse=True,
     )
+
+    observations = []
     for ticker in ranked:
         item = results[ticker]
         data = item.get("data")
@@ -117,55 +165,130 @@ def render_technical_radar(watchlist):
         support = float(previous["Low"].min()) if not previous.empty else None
         resistance = float(previous["High"].max()) if not previous.empty else None
         close = float(latest["Close"]) if latest is not None else None
-        atr = float(latest["ATR"]) if latest is not None and pd.notna(latest["ATR"]) else None
+        atr = (
+            float(latest["ATR"])
+            if latest is not None and pd.notna(latest["ATR"])
+            else None
+        )
         level = item.get("level")
-
         if item["status"] == "READY":
             entry = close
+            entry_note = "Seneste afsluttede kurs"
         elif level is not None:
             entry = float(level)
+            entry_note = "Formationens niveau"
         elif not previous.empty:
-            # Conditional breakout trigger: prior 20-session closing high.
             entry = float(previous["Close"].max())
+            entry_note = "Ved bekræftet udbrud"
         else:
             entry = None
-        target = entry + 2 * atr if entry is not None and atr is not None else None
+            entry_note = "Ikke tilgængelig"
 
-        rows.append({
-            "Aktie": ticker,
-            "Anbefaling": recommendations.get(item["status"], item["status"]),
-            "Signaltype": item.get("formation", "—"),
-            "Styrke / 100": round(float(item["score"]), 1) if item["score"] is not None else "—",
-            "Kurs": price_text(close),
-            "Entry": price_text(entry),
-            "Target": price_text(target),
-            "Modstand": price_text(resistance),
-            "Støtte": price_text(support),
-            "Status": status_labels.get(item["status"], item["status"]),
-            "Dato": item.get("date", "—"),
-        })
+        stop_loss = entry - atr if entry is not None and atr is not None else None
+        target = entry + 3 * atr if entry is not None and atr is not None else None
+        upside = (
+            (target / entry - 1) * 100
+            if target is not None and entry is not None and entry > 0
+            else None
+        )
+        status_text, status_icon = recommendation.get(
+            item["status"], (item["status"], "⚪")
+        )
+        company, venue, currency = identity(ticker)
+        signal_type = formation_names.get(
+            item.get("formation", "—"), item.get("formation", "—")
+        )
+        score = item.get("score")
 
-    counts = {status: sum(item["status"] == status for item in results.values()) for status in recommendations}
-    metrics = st.columns(4)
-    metrics[0].metric("Købskandidater", counts["READY"])
-    metrics[1].metric("Afvent bekræftelse", counts["WATCH"])
-    metrics[2].metric("Overvåg", counts["MONITOR"])
-    metrics[3].metric("Ingen data", counts["BLOCKED"])
+        with st.container(border=True):
+            heading = st.columns([5, 1])
+            heading[0].markdown(f"## {company}")
+            heading[0].caption(f"{ticker} · {venue} · {currency}")
+            heading[1].markdown(f"**{status_icon} {status_text}**")
+            st.divider()
 
-    st.dataframe(
-        pd.DataFrame(rows),
-        hide_index=True,
-        use_container_width=True,
-    )
-    st.caption(
-        "Entry for READY er seneste afsluttede kurs; ved WATCH eller en "
-        "registreret formation er det formationens niveau. Uden aktiv "
-        "formation vises foregående 20 handelsdages højeste lukkekurs som "
-        "mulig breakout-trigger. Target er et teknisk estimat på +2 ATR fra "
-        "entry. Ved Afvent/Intet købssignal er entry og target betingede "
-        "referencepunkter, ikke et købssignal. Støtte og modstand viser "
-        "laveste/højeste observerede niveau i de foregående 20 handelsdage."
-    )
+            signal_columns = st.columns(2)
+            signal_columns[0].caption("Signaltype")
+            signal_columns[0].markdown(f"### {signal_type}")
+            signal_columns[0].caption(item.get("reason", ""))
+            signal_columns[1].caption("Signalstyrke")
+            signal_columns[1].markdown(
+                f"## {float(score):.0f} / 100" if score is not None else "## —"
+            )
+            if score is not None:
+                signal_columns[1].progress(
+                    min(1.0, max(0.0, float(score) / 100)),
+                )
+            st.divider()
+
+            row = st.columns(2)
+            row[0].metric("Entry-kurs", price_text(entry, currency))
+            row[1].metric("Target-kurs", price_text(target, currency))
+            row[0].caption(entry_note)
+            row[1].caption("Teoretisk kursmål · 3 × ATR(14)")
+
+            row = st.columns(2)
+            row[0].metric("Modstand", price_text(resistance, currency))
+            row[1].metric("Støtte", price_text(support, currency))
+
+            row = st.columns(2)
+            row[0].metric(
+                "Afkastpotentiale fra entry",
+                f"{upside:+.1f} %" if upside is not None else "—",
+            )
+            row[1].metric("Stop-loss – eksempel", price_text(stop_loss, currency))
+            if target is not None and stop_loss is not None:
+                st.caption(
+                    "Referenceberegning: stop-loss 1 × ATR under entry og "
+                    "target 3 × ATR over entry · Risk/Reward 1:3,0. "
+                    "Ved AFVENT/OVERVÅG er entry et betinget niveau, ikke et købssignal."
+                )
+            else:
+                st.caption("Prisniveauer beregnes ikke, når datagrundlaget er utilstrækkeligt.")
+
+            with st.expander("Signalets detaljer"):
+                st.write(item.get("reason", ""))
+                if level is not None:
+                    st.write("Formationens niveau:", price_text(level, currency))
+                if item.get("factors"):
+                    st.markdown("**Signalets komponenter**")
+                    for name, value in item["factors"].items():
+                        left, right = st.columns([1, 3])
+                        left.write(name)
+                        right.progress(
+                            min(1.0, max(0.0, float(value) / 100)),
+                            text=f"{value:.0f}/100",
+                        )
+
+            if data is not None and not data.empty:
+                history = []
+                previous_state = None
+                for end in range(max(253, len(data) - 59), len(data) + 1):
+                    historical_item = analyze(data.iloc[:end], weights)
+                    state = (
+                        historical_item["status"],
+                        historical_item["formation"],
+                    )
+                    if state != previous_state:
+                        history.append({
+                            key: historical_item.get(key)
+                            for key in ("date", "price", "status", "formation", "score")
+                        })
+                        previous_state = state
+                with st.expander("Rekonstrueret signalhistorik"):
+                    st.caption("Rekonstrueret historik for de seneste 60 handelsdage.")
+                    history_df = pd.DataFrame(history)
+                    st.dataframe(
+                        history_df,
+                        hide_index=True,
+                        use_container_width=True,
+                    )
+                    st.download_button(
+                        "Download signalhistorik (CSV)",
+                        history_df.to_csv(index=False),
+                        file_name=f"technical_{ticker}.csv",
+                        mime="text/csv",
+                    )
 
     try:
         observations = record_observations(
@@ -185,42 +308,3 @@ def render_technical_radar(watchlist):
                 file_name="technical_observations.csv",
                 mime="text/csv",
             )
-
-    ticker = st.selectbox("Vælg aktie for signalets detaljer", tickers, key="technical_radar_ticker")
-    item = results[ticker]
-    if "data" not in item:
-        st.warning(item["reason"])
-        return
-
-    with st.expander("Signalets detaljer"):
-        st.write(item["formation"], "·", item["reason"])
-        if item.get("level") is not None:
-            st.write("Formationens bekræftelsesniveau:", price_text(item["level"]))
-        st.markdown("**Signalets komponenter**")
-        for name, value in item["factors"].items():
-            left, right = st.columns([1, 3])
-            left.write(name)
-            right.progress(float(value) / 100, text=f"{value:.0f}/100")
-
-    with st.expander("Rekonstrueret signalhistorik"):
-        history = []
-        previous_state = None
-        data = item["data"]
-        for end in range(max(253, len(data) - 59), len(data) + 1):
-            historical_item = analyze(data.iloc[:end], weights)
-            state = (historical_item["status"], historical_item["formation"])
-            if state != previous_state:
-                history.append({
-                    key: historical_item.get(key)
-                    for key in ("date", "price", "status", "formation", "score")
-                })
-                previous_state = state
-        st.caption("Rekonstrueret historik for de seneste 60 handelsdage.")
-        history_df = pd.DataFrame(history)
-        st.dataframe(history_df, hide_index=True, use_container_width=True)
-        st.download_button(
-            "Download signalhistorik (CSV)",
-            history_df.to_csv(index=False),
-            file_name=f"technical_{ticker}.csv",
-            mime="text/csv",
-        )
