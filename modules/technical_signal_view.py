@@ -157,7 +157,7 @@ def render_technical_radar(watchlist):
     st.caption(
         "Entry for READY er seneste afsluttede kurs; for WATCH er det "
         "formationens bekræftelsesniveau. Target er et teknisk estimat på "
-        "+2 ATR fra entry. Støtte og modstand viser laveste/l højeste "
+        "+2 ATR fra entry. Støtte og modstand viser laveste/højeste "
         "observerede niveau i de foregående 20 handelsdage. Niveauerne er "
         "referencepunkter, ikke kursløfter."
     )
