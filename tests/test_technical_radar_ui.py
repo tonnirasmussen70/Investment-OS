@@ -2,6 +2,7 @@ from streamlit.testing.v1 import AppTest
 
 def test_radar_render(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    (tmp_path / "history").write_text("existing file")
     app = AppTest.from_string("""
 import numpy as np
 import pandas as pd
@@ -12,6 +13,8 @@ radar.load_bars=lambda ticker: bars
 radar.render_technical_radar(pd.DataFrame({"Yahoo_Ticker":["AAA","BBB","CCC","DDD","EEE"]}))
 """, default_timeout=60).run()
     assert not app.exception
+    assert not app.warning
+    assert (tmp_path / ".technical_radar_history" / "technical_signals.json").is_file()
     assert list(app.selectbox[0].options)==["AAA","BBB","CCC","DDD","EEE"]
     app.selectbox[0].select("CCC").run()
     assert not app.exception
