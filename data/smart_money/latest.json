@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T05:31:31.674081+00:00",
-  "as_of": "2026-12-04",
-  "cutoff": "2026-09-06",
+  "generated_at": "2026-12-07T16:08:57.430727+00:00",
+  "as_of": "2026-12-07",
+  "cutoff": "2026-09-09",
   "universe": {
     "1736297": "ALAB",
     "6951": "AMAT",
@@ -15,9 +15,9 @@
     "1571996": "DELL",
     "1408710": "FN",
     "1633978": "LITE",
-    "855658": "LSCC",
     "1835632": "MRVL",
     "704532": "ONTO",
+    "1943896": "RBRK",
     "883241": "SNPS",
     "928876": "TSEM",
     "1046179": "TSM",
@@ -26,178 +26,6 @@
   },
   "unmapped": [],
   "filings": [
-    {
-      "cik": 1674101,
-      "accession": "0000950142-26-002513",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1802544": "Albertazzi Giordano"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385610",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1552054": "Silver Lake Partners IV, L.P.",
-        "1651403": "Durban Egon",
-        "1672566": "Silver Lake Technology Associates IV, L.P.",
-        "1672568": "SLTA IV (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385619",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1552054": "Silver Lake Partners IV, L.P.",
-        "1651403": "Durban Egon",
-        "1672566": "Silver Lake Technology Associates IV, L.P.",
-        "1672568": "SLTA IV (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385620",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1737652": "SLTA V (GP), L.L.C.",
-        "1737657": "Silver Lake Technology Associates V, L.P.",
-        "1737659": "Silver Lake Partners V DE (AIV), L.P."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385629",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1737652": "SLTA V (GP), L.L.C.",
-        "1737657": "Silver Lake Technology Associates V, L.P.",
-        "1737659": "Silver Lake Partners V DE (AIV), L.P."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385637",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1767114": "SL SPV-2, L.P.",
-        "1767115": "SLTA SPV-2, L.P.",
-        "1767116": "SLTA SPV-2 (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385643",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1767114": "SL SPV-2, L.P.",
-        "1767115": "SLTA SPV-2, L.P.",
-        "1767116": "SLTA SPV-2 (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385657",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1672565": "Silver Lake Technology Investors IV, L.P.",
-        "1672566": "Silver Lake Technology Associates IV, L.P.",
-        "1672568": "SLTA IV (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385658",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1672565": "Silver Lake Technology Investors IV, L.P.",
-        "1672566": "Silver Lake Technology Associates IV, L.P.",
-        "1672568": "SLTA IV (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385664",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1735863": "Silver Lake Technology Investors V, L.P.",
-        "1737652": "SLTA V (GP), L.L.C.",
-        "1737657": "Silver Lake Technology Associates V, L.P."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-385666",
-      "filed": "2026-09-08",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1735863": "Silver Lake Technology Investors V, L.P.",
-        "1737652": "SLTA V (GP), L.L.C.",
-        "1737657": "Silver Lake Technology Associates V, L.P."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
     {
       "cik": 1122411,
       "accession": "0000950103-26-013683",
@@ -1241,6 +1069,18 @@
       "rows": []
     },
     {
+      "cik": 1943896,
+      "accession": "0002019143-26-000019",
+      "filed": "2026-09-10",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2019143": "Nithrakashyap Arvind"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
       "cik": 820318,
       "accession": "0000899140-26-001056",
       "filed": "2026-09-11",
@@ -1461,18 +1301,6 @@
       "rows": []
     },
     {
-      "cik": 855658,
-      "accession": "0001437749-26-030427",
-      "filed": "2026-09-15",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1992449": "Desale Pravin"
-      },
-      "plan_10b5_1": true,
-      "rows": []
-    },
-    {
       "cik": 1633978,
       "accession": "0001489550-26-000011",
       "filed": "2026-09-15",
@@ -1610,18 +1438,6 @@
         "1737657": "Silver Lake Technology Associates V, L.P."
       },
       "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-030535",
-      "filed": "2026-09-16",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1992449": "Desale Pravin"
-      },
-      "plan_10b5_1": true,
       "rows": []
     },
     {
@@ -1812,6 +1628,30 @@
       "original_filed": null,
       "owners": {
         "1998826": "Gage Brodie"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0002019143-26-000021",
+      "filed": "2026-09-17",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2019143": "Nithrakashyap Arvind"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0002020220-26-000022",
+      "filed": "2026-09-17",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2020220": "Choudary Kiran Kumar"
       },
       "plan_10b5_1": true,
       "rows": []
@@ -2625,6 +2465,18 @@
       "rows": []
     },
     {
+      "cik": 1943896,
+      "accession": "0001685768-26-000003",
+      "filed": "2026-09-25",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1685768": "Sinha Bipul"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
       "cik": 1571996,
       "accession": "0001082870-26-000008",
       "filed": "2026-09-28",
@@ -2812,6 +2664,18 @@
       "original_filed": null,
       "owners": {
         "1676204": "Koopmans Chris"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0001207433-26-000022",
+      "filed": "2026-10-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1207433": "THOMPSON JOHN WENDELL"
       },
       "plan_10b5_1": true,
       "rows": []
@@ -3081,6 +2945,18 @@
       "rows": []
     },
     {
+      "cik": 1943896,
+      "accession": "0001707744-26-000023",
+      "filed": "2026-10-06",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1707744": "Wassenaar Yvonne"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
       "cik": 936395,
       "accession": "0001963781-26-000014",
       "filed": "2026-10-06",
@@ -3162,6 +3038,18 @@
         "1711671": "LEE JANET"
       },
       "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0002019143-26-000023",
+      "filed": "2026-10-07",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2019143": "Nithrakashyap Arvind"
+      },
+      "plan_10b5_1": true,
       "rows": []
     },
     {
@@ -3991,78 +3879,6 @@
       "rows": []
     },
     {
-      "cik": 855658,
-      "accession": "0001437749-26-032528",
-      "filed": "2026-10-13",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1992449": "Desale Pravin"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-032530",
-      "filed": "2026-10-13",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1756011": "Elashmawi Esam"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-032532",
-      "filed": "2026-10-13",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1891117": "Feanny Tracy Ann"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-032534",
-      "filed": "2026-10-13",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1674210": "Flores Lorenzo"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-032537",
-      "filed": "2026-10-13",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2055582": "Shaikh Erhaan"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-032540",
-      "filed": "2026-10-13",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1541375": "Tamer Ford"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
       "cik": 1596532,
       "accession": "0001596532-26-000244",
       "filed": "2026-10-13",
@@ -4270,18 +4086,6 @@
       "original_filed": null,
       "owners": {
         "1829225": "ACEVEDO SYLVIA"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-032791",
-      "filed": "2026-10-16",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2055582": "Shaikh Erhaan"
       },
       "plan_10b5_1": false,
       "rows": []
@@ -4572,6 +4376,18 @@
       ]
     },
     {
+      "cik": 1943896,
+      "accession": "0001207433-26-000024",
+      "filed": "2026-11-03",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1207433": "THOMPSON JOHN WENDELL"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
       "cik": 1596532,
       "accession": "0001596532-26-000256",
       "filed": "2026-11-03",
@@ -4620,43 +4436,6 @@
       "rows": []
     },
     {
-      "cik": 855658,
-      "accession": "0001437749-26-034881",
-      "filed": "2026-11-04",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1541375": "Tamer Ford"
-      },
-      "plan_10b5_1": false,
-      "rows": [
-        {
-          "line": 0,
-          "date": "2026-11-04",
-          "security": "Common Stock",
-          "shares": "2894",
-          "price": "101.7849",
-          "ownership": "I"
-        },
-        {
-          "line": 1,
-          "date": "2026-11-04",
-          "security": "Common Stock",
-          "shares": "5696",
-          "price": "102.7116",
-          "ownership": "I"
-        },
-        {
-          "line": 2,
-          "date": "2026-11-04",
-          "security": "Common Stock",
-          "shares": "1200",
-          "price": "103.39880",
-          "ownership": "I"
-        }
-      ]
-    },
-    {
       "cik": 1596532,
       "accession": "0001596532-26-000258",
       "filed": "2026-11-04",
@@ -4664,6 +4443,30 @@
       "original_filed": null,
       "owners": {
         "1201938": "TEMPLETON MARK B"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0001707744-26-000025",
+      "filed": "2026-11-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1707744": "Wassenaar Yvonne"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0002019143-26-000025",
+      "filed": "2026-11-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2019143": "Nithrakashyap Arvind"
       },
       "plan_10b5_1": true,
       "rows": []
@@ -4700,18 +4503,6 @@
       "original_filed": null,
       "owners": {
         "2157259": "Ankenmann Todd"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-035328",
-      "filed": "2026-11-05",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2055582": "Shaikh Erhaan"
       },
       "plan_10b5_1": false,
       "rows": []
@@ -5400,18 +5191,6 @@
       ]
     },
     {
-      "cik": 855658,
-      "accession": "0001437749-26-036068",
-      "filed": "2026-11-10",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1814048": "Schwarting Elizabeth M"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
       "cik": 1596532,
       "accession": "0001596532-26-000262",
       "filed": "2026-11-10",
@@ -5466,18 +5245,6 @@
       ]
     },
     {
-      "cik": 855658,
-      "accession": "0001437749-26-036404",
-      "filed": "2026-11-12",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1674210": "Flores Lorenzo"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
       "cik": 731766,
       "accession": "0000731766-26-000280",
       "filed": "2026-11-13",
@@ -5509,18 +5276,6 @@
       "original_filed": null,
       "owners": {
         "2111682": "Tang Andrew R"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-037103",
-      "filed": "2026-11-16",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "2055582": "Shaikh Erhaan"
       },
       "plan_10b5_1": false,
       "rows": []
@@ -5571,18 +5326,6 @@
         "1032553": "SMITH GARY B"
       },
       "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-037439",
-      "filed": "2026-11-17",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1992449": "Desale Pravin"
-      },
-      "plan_10b5_1": false,
       "rows": []
     },
     {
@@ -5713,30 +5456,6 @@
           "ownership": "D"
         }
       ]
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-037530",
-      "filed": "2026-11-18",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1891117": "Feanny Tracy Ann"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-037532",
-      "filed": "2026-11-18",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1756011": "Elashmawi Esam"
-      },
-      "plan_10b5_1": false,
-      "rows": []
     },
     {
       "cik": 1736297,
@@ -6203,30 +5922,6 @@
           "ownership": "I"
         }
       ]
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-038151",
-      "filed": "2026-11-24",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1946684": "Skillern Raejeanne"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-038153",
-      "filed": "2026-11-24",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1701967": "McCool John F"
-      },
-      "plan_10b5_1": false,
-      "rows": []
     },
     {
       "cik": 1596532,
@@ -6775,42 +6470,6 @@
       "rows": []
     },
     {
-      "cik": 855658,
-      "accession": "0001437749-26-038562",
-      "filed": "2026-12-01",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1756011": "Elashmawi Esam"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-038570",
-      "filed": "2026-12-01",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1992449": "Desale Pravin"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-038578",
-      "filed": "2026-12-01",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1891117": "Feanny Tracy Ann"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
       "cik": 820318,
       "accession": "0000899140-26-001431",
       "filed": "2026-12-02",
@@ -6919,6 +6578,18 @@
       "rows": []
     },
     {
+      "cik": 1943896,
+      "accession": "0001207433-26-000026",
+      "filed": "2026-12-02",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1207433": "THOMPSON JOHN WENDELL"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
       "cik": 1835632,
       "accession": "0001628280-26-076881",
       "filed": "2026-12-02",
@@ -6952,18 +6623,6 @@
         "1134727": "ALBA MANUEL"
       },
       "plan_10b5_1": true,
-      "rows": []
-    },
-    {
-      "cik": 855658,
-      "accession": "0001437749-26-038774",
-      "filed": "2026-12-03",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1560798": "Jensen Mark Edwin"
-      },
-      "plan_10b5_1": false,
       "rows": []
     },
     {
@@ -7012,6 +6671,66 @@
         "1830532": "Cota Germaine"
       },
       "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 820318,
+      "accession": "0000899140-26-001432",
+      "filed": "2026-12-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1644651": "ANDERSON JAMES ROBERT"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1736297,
+      "accession": "0001484394-26-000019",
+      "filed": "2026-12-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1484394": "Dyckerhoff Stefan A"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1596532,
+      "accession": "0001596532-26-000316",
+      "filed": "2026-12-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1605809": "Ullal Jayshree"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0001707744-26-000028",
+      "filed": "2026-12-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1707744": "Wassenaar Yvonne"
+      },
+      "plan_10b5_1": true,
+      "rows": []
+    },
+    {
+      "cik": 704532,
+      "accession": "0002046735-26-000005",
+      "filed": "2026-12-04",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2046735": "Dolev Ido"
+      },
+      "plan_10b5_1": false,
       "rows": []
     }
   ]
