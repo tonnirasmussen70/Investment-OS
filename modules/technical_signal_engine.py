@@ -39,6 +39,8 @@ def analyze(bars, weights=None):
         return blocked
     if bars.index.has_duplicates or not np.isfinite(bars[required].to_numpy(dtype=float)).all() or (bars[required[:4]]<=0).any().any() or (bars.Volume<0).any():
         return blocked
+    if (bars.High < bars[["Open","Close","Low"]].max(axis=1)).any() or (bars.Low > bars[["Open","Close","High"]].min(axis=1)).any():
+        return blocked
     d = indicators(bars)
     x,p = d.iloc[-1],d.iloc[-2]
     if not np.isfinite(x[["RSI","MACD","Signal","MA20","MA50","ATR","RVOL","1W","1M","3M","6M","12M","Acceleration"]].astype(float)).all():
