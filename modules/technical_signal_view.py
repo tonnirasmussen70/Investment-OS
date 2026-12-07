@@ -63,6 +63,27 @@ def render_technical_radar(watchlist):
             results[ticker]=analyze(load_bars(ticker), weights)
         except Exception:
             results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
+    colors={"READY":"#16a34a","WATCH":"#d97706","MONITOR":"#64748b","NO SIGNAL":"#64748b","BLOCKED":"#dc2626"}
+    labels={"READY":"🟢 READY","WATCH":"🟠 WATCH","MONITOR":"⚪ MONITOR","NO SIGNAL":"⚪ NO SIGNAL","BLOCKED":"🔴 BLOCKED"}
+    ranked=sorted(results, key=lambda t: results[t]["score"] if results[t]["score"] is not None else -1, reverse=True)
+    cols=st.columns(3)
+    for col,status in zip(cols,("READY","WATCH","MONITOR")):
+        col.metric(status,sum(r["status"]==status for r in results.values()))
+    header=st.columns([1,2,2,1.5])
+    for col,label in zip(header,("Aktie","Signaltype","Styrke / 100","Status")):
+        col.markdown("**"+label+"**")
+    for t in ranked:
+        item=results[t]
+        cols=st.columns([1,2,2,1.5])
+        cols[0].write(t)
+        cols[1].write(item["formation"])
+        score=item["score"]
+        if score is None:
+            cols[2].write("—")
+        else:
+            cols[2].progress(float(score)/100,text=f"{score:.1f}")
+        cols[3].write(labels.get(item["status"],item["status"]))
+    st.divider()
     try:
         observations = record_observations(Path("history/technical_signals.json"), results, weights)
     except (OSError, ValueError) as exc:
@@ -72,10 +93,6 @@ def render_technical_radar(watchlist):
             observed = pd.DataFrame(observations)
             st.dataframe(observed, hide_index=True)
             st.download_button("Eksportér observeret historik", observed.to_csv(index=False), file_name="technical_observations.csv", mime="text/csv")
-    cols=st.columns(4)
-    for col,status in zip(cols,("READY","WATCH","MONITOR","BLOCKED")):
-        col.metric(status,sum(r["status"]==status for r in results.values()))
-    st.dataframe(pd.DataFrame([dict(Ticker=t,Status=r["status"],TSS=round(r["score"],1) if r["score"] is not None else None,Formation=r["formation"],Dato=r.get("date"),Kurs=r.get("price"),Begrundelse=r["reason"]) for t,r in results.items()]),hide_index=True,use_container_width=True)
     ticker=st.selectbox("Vælg aktie",tickers,key="technical_radar_ticker")
     r=results[ticker]
     if "data" not in r:
@@ -85,22 +102,28 @@ def render_technical_radar(watchlist):
     st.write(r["formation"],r["reason"])
     if r["level"] is not None:
         st.write("Teknisk bekræftelsesniveau:",round(r["level"],2))
-    st.line_chart(d[["Close","MA20","MA50"]].tail(120))
-    st.line_chart(d[["RSI"]].tail(120))
-    st.line_chart(d[["MACD","Signal","Histogram"]].tail(120))
-    st.bar_chart(d["Volume"].tail(120))
-    st.dataframe(d[["1W","1M","3M","6M","12M","Acceleration","ATR","RVOL"]].tail(1))
-    st.bar_chart(pd.Series(r["factors"],name="Signalstyrke"))
-    # Reconstruct recent historical changes without using future bars.
-    history=[]
-    previous=None
-    for end in range(max(253,len(d)-59),len(d)+1):
-        item=analyze(d.iloc[:end], weights)
-        key=(item["status"],item["formation"])
-        if key!=previous:
-            history.append({k:item.get(k) for k in ("date","price","status","formation","score")})
-            previous=key
-    st.caption("Rekonstrueret signalhistorik, seneste 60 handelsdage (ikke permanent log).")
-    history_df = pd.DataFrame(history)
-    st.dataframe(history_df,hide_index=True,use_container_width=True)
-    st.download_button("Download signalhistorik (CSV)", history_df.to_csv(index=False), file_name=f"technical_{ticker}.csv", mime="text/csv")
+    st.markdown("**Signalets komponenter**")
+    for name,value in r["factors"].items():
+        left,right=st.columns([1,3])
+        left.write(name)
+        right.progress(float(value)/100,text=f"{value:.0f}/100")
+    with st.expander("Tekniske grafer og nøgletal"):
+        st.line_chart(d[["Close","MA20","MA50"]].tail(120))
+        st.line_chart(d[["RSI"]].tail(120))
+        st.line_chart(d[["MACD","Signal","Histogram"]].tail(120))
+        st.bar_chart(d["Volume"].tail(120))
+        st.dataframe(d[["1W","1M","3M","6M","12M","Acceleration","ATR","RVOL"]].tail(1))
+    with st.expander("Rekonstrueret signalhistorik"):
+        # Reconstruct recent historical changes without using future bars.
+        history=[]
+        previous=None
+        for end in range(max(253,len(d)-59),len(d)+1):
+            item=analyze(d.iloc[:end], weights)
+            key=(item["status"],item["formation"])
+            if key!=previous:
+                history.append({k:item.get(k) for k in ("date","price","status","formation","score")})
+                previous=key
+        st.caption("Rekonstrueret signalhistorik, seneste 60 handelsdage (ikke permanent log).")
+        history_df = pd.DataFrame(history)
+        st.dataframe(history_df,hide_index=True,use_container_width=True)
+        st.download_button("Download signalhistorik (CSV)", history_df.to_csv(index=False), file_name=f"technical_{ticker}.csv", mime="text/csv")
