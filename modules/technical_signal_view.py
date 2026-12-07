@@ -84,7 +84,7 @@ def render_technical_radar(watchlist):
         cols[3].write(labels.get(item["status"],item["status"]))
     st.divider()
     try:
-        observations = record_observations(Path("history/technical_signals.json"), results, weights)
+        observations = record_observations(Path(".technical_radar_history/technical_signals.json"), results, weights)
     except (OSError, ValueError) as exc:
         st.warning(f"Signalhistorik kunne ikke gemmes: {exc}")
     else:
