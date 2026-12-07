@@ -15,7 +15,6 @@ radar.render_technical_radar(pd.DataFrame({"Yahoo_Ticker":["AAA","BBB","CCC","DD
     assert not app.exception
     assert not app.warning
     assert (tmp_path / ".technical_radar_history" / "technical_signals.json").is_file()
-    assert list(app.selectbox[0].options)==["AAA","BBB","CCC","DDD","EEE"]
-    app.selectbox[0].select("CCC").run()
-    assert not app.exception
-    assert app.selectbox[0].value=="CCC"
+    headings = {element.value for element in app.markdown}
+    assert {f"## {ticker}" for ticker in ("AAA", "BBB", "CCC", "DDD", "EEE")} <= headings
+    assert any("Positivt momentum bekræftet" in element.value for element in app.success)
