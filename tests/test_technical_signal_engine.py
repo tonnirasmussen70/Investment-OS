@@ -30,3 +30,37 @@ def test_score_and_confirmation():
 def test_no_future_indicator_dependency():
     d=bars()
     pd.testing.assert_frame_equal(indicators(d).iloc[:270],indicators(d.iloc[:270]))
+
+def test_flat_rsi():
+    d=bars()
+    d[["Open","High","Low","Close"]]=100.
+    assert indicators(d).RSI.iloc[-1]==50
+
+def test_macd_reference():
+    d=bars()
+    fast=slow=100.
+    signal=0.
+    for price in d.Close.iloc[1:]:
+        fast += 2/13*(price-fast)
+        slow += 2/27*(price-slow)
+        signal += 2/10*(fast-slow-signal)
+    result=indicators(d).iloc[-1]
+    assert np.isclose(result.MACD,fast-slow)
+    assert np.isclose(result.Signal,signal)
+
+def test_confirmed_breakout():
+    d=bars()
+    d.loc[d.index[-1],"Volume"]=2000.
+    r=analyze(d)
+    assert r["formation"]=="Breakout"
+    assert r["factors"]["Pattern"]==100
+
+def test_excel_selection():
+    from modules.technical_signal_view import select_tickers
+    d=pd.DataFrame({"Yahoo_Ticker":["ENR.DE","CLS","NKT.CO","ASML.AS","ABBN.SW"]})
+    assert select_tickers(d)==(list(d.Yahoo_Ticker),[])
+    d.loc[0,"Yahoo_Ticker"]="IVN.TO"
+    assert select_tickers(d)[0][0]=="IVN.TO"
+    d.loc[1,"Yahoo_Ticker"]="IVN.TO"
+    assert len(select_tickers(d)[0])==4
+    assert select_tickers(d)[1]
