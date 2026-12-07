@@ -1,4 +1,4 @@
-# Investment OS 7.3.3
+# Investment OS 7.4.0
 
 Denne version indfører:
 
