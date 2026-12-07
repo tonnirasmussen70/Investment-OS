@@ -77,3 +77,21 @@ def test_custom_weights():
     r=analyze(bars(),w)
     assert r["score"]==r["factors"]["Trend"]
     assert r["status"]!="READY"
+
+def test_double_bottom_confirmed():
+    d=bars()
+    c=np.r_[np.linspace(180,120,270),np.linspace(119,100,6),np.linspace(101,112,8),np.linspace(111,101,7),np.linspace(102,115,9)]
+    d["Close"]=c
+    d["Open"]=c
+    d["High"]=c+1
+    d["Low"]=c-1
+    r=analyze(d)
+    assert r["formation"]=="Double Bottom"
+    assert r["factors"]["Pattern"]==100
+
+def test_classification_prefix_is_reproducible():
+    d=bars()
+    a=analyze(d.iloc[:280])
+    d.loc[d.index[280:],"Volume"]=999999
+    b=analyze(d.iloc[:280])
+    assert (a["score"],a["status"],a["formation"])==(b["score"],b["status"],b["formation"])
