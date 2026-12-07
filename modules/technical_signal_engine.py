@@ -33,7 +33,7 @@ def indicators(bars):
     return d
 
 def analyze(bars, weights=None):
-    blocked = dict(status="BLOCKED",score=None,formation="—",reason="Utilstrækkelige eller ugyldige OHLCV-data")
+    blocked = dict(status="BLOCKED",score=None,formation="—",phase="UNAVAILABLE",reason="Utilstrækkelige eller ugyldige OHLCV-data")
     required = ["Open","High","Low","Close","Volume"]
     if bars is None or len(bars)<253 or not set(required).issubset(bars.columns):
         return blocked
@@ -78,4 +78,19 @@ def analyze(bars, weights=None):
         raise ValueError("Invalid technical weights")
     score=sum(factors[k]*w[k] for k in w)/sum(w.values())
     status="READY" if score>=75 and confirmed else "WATCH" if score>=55 else "MONITOR" if score>=40 else "NO SIGNAL"
-    return dict(status=status,score=score,formation=formation,reason="Formation bekræftet" if confirmed else "Afventer teknisk bekræftelse",level=level,factors=factors,date=str(d.index[-1].date()),price=float(x.Close),data=d)
+    early_reversal = formation in {"Double Bottom", "Trend Reversal"} and not confirmed
+    positive_momentum = bool(
+        up
+        and x["1W"] > 0
+        and x["1M"] > 0
+        and x.Acceleration > 0
+        and x.Close > x.MA20
+        and x.MACD > x.Signal
+    )
+    phase = (
+        "EARLY_REVERSAL" if early_reversal
+        else "POSITIVE_MOMENTUM" if positive_momentum
+        else "CONFIRMED_PATTERN" if confirmed
+        else "WAITING"
+    )
+    return dict(status=status,score=score,formation=formation,phase=phase,reason="Formation bekræftet" if confirmed else "Afventer teknisk bekræftelse",level=level,factors=factors,date=str(d.index[-1].date()),price=float(x.Close),data=d)
