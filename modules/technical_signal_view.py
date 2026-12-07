@@ -82,4 +82,6 @@ def render_technical_radar(watchlist):
             history.append({k:item.get(k) for k in ("date","price","status","formation","score")})
             previous=key
     st.caption("Rekonstrueret signalhistorik, seneste 60 handelsdage (ikke permanent log).")
-    st.dataframe(pd.DataFrame(history),hide_index=True,use_container_width=True)
+    history_df = pd.DataFrame(history)
+    st.dataframe(history_df,hide_index=True,use_container_width=True)
+    st.download_button("Download signalhistorik (CSV)", history_df.to_csv(index=False), file_name=f"technical_{ticker}.csv", mime="text/csv")
