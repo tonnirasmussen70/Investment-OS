@@ -278,7 +278,9 @@ Angiv fem unikke Yahoo Finance-tickere i Watchlist-arket i data/AI_portfolio.xls
 Yahoo_Ticker foretrækkes frem for Ticker. Første fem unikke værdier anvendes.
 Fanen viser justerede dagskurser, RSI, MACD, SMA20/50, ATR, relativ volumen,
 momentum og en separat teknisk score. Vægte kan justeres i radarens session.
-Dagens lokale børsbar udelades også efter lukketid; dette er en konservativ
-midlertidig løsning. Historikken rekonstrueres fra tilgængelige kursdata og
-er ikke en permanent observationslog. Formationer og tærskler er eksperimentelle,
+Dagens lokale børsbar inkluderes kun efter verificeret ordinær sessionslukning
+plus 20 minutter; ellers udelades den. Radarens rekonstruerede historik kan
+ eksporteres som CSV. Observerede status- og formationsændringer gemmes lokalt
+ i history/technical_signals.json; Streamlit Cloud kan miste lokale filer ved
+ genstart. Ingen garanti for permanent cloudlagring. Formationer og tærskler er eksperimentelle,
 ikke backtestede. READY er ikke en handelsordre. Decision Engine er uændret.
