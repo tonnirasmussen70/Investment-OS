@@ -11,7 +11,15 @@ def load_bars(ticker):
     if bars.empty or bars.index.tz is None:
         return pd.DataFrame()
     today = pd.Timestamp.now(tz=bars.index.tz).date()
-    bars = bars[bars.index.date < today]
+    # Include today's bar only when Yahoo reports the regular session ended.
+    try:
+        meta = stock.history_metadata
+        end = pd.to_datetime(meta["currentTradingPeriod"]["regular"]["end"], unit="s", utc=True)
+        session_date = end.tz_convert(bars.index.tz).date()
+        closed = session_date == today and pd.Timestamp.now(tz="UTC") >= end + pd.Timedelta(minutes=20)
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        closed = False
+    bars = bars[bars.index.date <= today] if closed else bars[bars.index.date < today]
     if bars.empty or (today-bars.index[-1].date()).days>5:
         return pd.DataFrame()
     return bars
@@ -33,7 +41,7 @@ def select_tickers(watchlist):
 
 def render_technical_radar(watchlist):
     st.subheader("Teknisk Signal Radar")
-    st.caption("Eksperimentel analyse • justerede dagskurser • dagens bar udelades konservativt • ingen handelsordrer")
+    st.caption("Eksperimentel analyse • justerede dagskurser • dagens bar kræver verificeret sessionslukning • ingen handelsordrer")
     tickers,notes=select_tickers(watchlist)
     for note in notes:
         st.warning(note)
