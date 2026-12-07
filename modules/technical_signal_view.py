@@ -64,9 +64,14 @@ def render_technical_radar(watchlist):
         except Exception:
             results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
     try:
-        record_observations(Path("history/technical_signals.json"), results, weights)
+        observations = record_observations(Path("history/technical_signals.json"), results, weights)
     except (OSError, ValueError) as exc:
         st.warning(f"Signalhistorik kunne ikke gemmes: {exc}")
+    else:
+        with st.expander("Observeret signalhistorik (lokal)"):
+            observed = pd.DataFrame(observations)
+            st.dataframe(observed, hide_index=True)
+            st.download_button("Eksportér observeret historik", observed.to_csv(index=False), file_name="technical_observations.csv", mime="text/csv")
     cols=st.columns(4)
     for col,status in zip(cols,("READY","WATCH","MONITOR","BLOCKED")):
         col.metric(status,sum(r["status"]==status for r in results.values()))
