@@ -123,6 +123,13 @@ def render_technical_radar(watchlist):
         "Momentum Continuation": "Fortsættende momentum",
         "Ingen": "Ingen tydelig formation",
     }
+    phase_names = {
+        "EARLY_REVERSAL": "Tidligt vendingssignal",
+        "POSITIVE_MOMENTUM": "Positivt momentum bekræftet",
+        "CONFIRMED_PATTERN": "Formation bekræftet",
+        "WAITING": "Afventer teknisk bekræftelse",
+        "UNAVAILABLE": "Datagrundlag utilstrækkeligt",
+    }
 
     def identity(ticker):
         normalized = ticker.upper()
@@ -211,6 +218,15 @@ def render_technical_radar(watchlist):
             signal_columns[0].caption("Signaltype")
             signal_columns[0].markdown(f"### {signal_type}")
             signal_columns[0].caption(item.get("reason", ""))
+            phase = item.get("phase", "WAITING")
+            if phase == "EARLY_REVERSAL":
+                st.warning("Tidlig vending · RSI/dobbeltbund er et observationssignal, ikke et købssignal.")
+            elif phase == "POSITIVE_MOMENTUM":
+                st.success("Positivt momentum bekræftet · optrend, positivt 1W/1M-momentum og kurs over MA20.")
+            elif phase == "CONFIRMED_PATTERN":
+                st.info("Formation bekræftet · kontrollér fortsat trend og signalstyrke.")
+            else:
+                st.caption(phase_names.get(phase, phase_names["WAITING"]))
             signal_columns[1].caption("Signalstyrke")
             signal_columns[1].markdown(
                 f"## {float(score):.0f} / 100" if score is not None else "## —"
@@ -268,11 +284,12 @@ def render_technical_radar(watchlist):
                     state = (
                         historical_item["status"],
                         historical_item["formation"],
+                        historical_item.get("phase"),
                     )
                     if state != previous_state:
                         history.append({
                             key: historical_item.get(key)
-                            for key in ("date", "price", "status", "formation", "score")
+                            for key in ("date", "price", "status", "formation", "phase", "score")
                         })
                         previous_state = state
                 with st.expander("Rekonstrueret signalhistorik"):
