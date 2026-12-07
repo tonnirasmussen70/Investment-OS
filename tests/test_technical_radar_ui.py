@@ -17,4 +17,4 @@ radar.render_technical_radar(pd.DataFrame({"Yahoo_Ticker":["AAA","BBB","CCC","DD
     assert (tmp_path / ".technical_radar_history" / "technical_signals.json").is_file()
     headings = {element.value for element in app.markdown}
     assert {f"## {ticker}" for ticker in ("AAA", "BBB", "CCC", "DDD", "EEE")} <= headings
-    assert any("Positivt momentum bekræftet" in element.value for element in app.success)
+    assert any("Afventer teknisk bekræftelse" in element.value for element in app.caption)
