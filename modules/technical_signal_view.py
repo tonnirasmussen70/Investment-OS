@@ -40,10 +40,17 @@ def render_technical_radar(watchlist):
     if not tickers:
         st.info("Tilføj tickere i Watchlist-arket i AI_portfolio.xlsx.")
         return
+    with st.expander("Tekniske signalvægte"):
+        from modules.technical_signal_engine import WEIGHTS
+        weights = {k: st.number_input(k, min_value=0, max_value=100, value=v, key="radar_weight_"+k) for k,v in WEIGHTS.items()}
+        st.caption("Vægtene normaliseres automatisk og gælder denne session.")
+    if not sum(weights.values()):
+        st.warning("Mindst én signalvægt skal være positiv.")
+        return
     results={}
     for ticker in tickers:
         try:
-            results[ticker]=analyze(load_bars(ticker))
+            results[ticker]=analyze(load_bars(ticker), weights)
         except Exception:
             results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
     cols=st.columns(4)
@@ -69,7 +76,7 @@ def render_technical_radar(watchlist):
     history=[]
     previous=None
     for end in range(max(253,len(d)-59),len(d)+1):
-        item=analyze(d.iloc[:end])
+        item=analyze(d.iloc[:end], weights)
         key=(item["status"],item["formation"])
         if key!=previous:
             history.append({k:item.get(k) for k in ("date","price","status","formation","score")})
