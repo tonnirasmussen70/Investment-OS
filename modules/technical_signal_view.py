@@ -122,8 +122,11 @@ def render_technical_radar(watchlist):
 
         if item["status"] == "READY":
             entry = close
-        elif item["status"] == "WATCH":
-            entry = float(level) if level is not None else None
+        elif level is not None:
+            entry = float(level)
+        elif not previous.empty:
+            # Conditional breakout trigger: prior 20-session closing high.
+            entry = float(previous["Close"].max())
         else:
             entry = None
         target = entry + 2 * atr if entry is not None and atr is not None else None
@@ -155,11 +158,13 @@ def render_technical_radar(watchlist):
         use_container_width=True,
     )
     st.caption(
-        "Entry for READY er seneste afsluttede kurs; for WATCH er det "
-        "formationens bekræftelsesniveau. Target er et teknisk estimat på "
-        "+2 ATR fra entry. Støtte og modstand viser laveste/højeste "
-        "observerede niveau i de foregående 20 handelsdage. Niveauerne er "
-        "referencepunkter, ikke kursløfter."
+        "Entry for READY er seneste afsluttede kurs; ved WATCH eller en "
+        "registreret formation er det formationens niveau. Uden aktiv "
+        "formation vises foregående 20 handelsdages højeste lukkekurs som "
+        "mulig breakout-trigger. Target er et teknisk estimat på +2 ATR fra "
+        "entry. Ved Afvent/Intet købssignal er entry og target betingede "
+        "referencepunkter, ikke et købssignal. Støtte og modstand viser "
+        "laveste/højeste observerede niveau i de foregående 20 handelsdage."
     )
 
     try:
