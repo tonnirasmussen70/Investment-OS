@@ -93,7 +93,7 @@ class JarvisAuditTests(unittest.TestCase):
             duration_ms=12.3456,
             snapshot={
                 "schema_version": "2.0",
-                "app_version": "7.3.3",
+                "app_version": "7.4.0",
                 "source": {"commit_sha": "abc123"},
             },
         )
