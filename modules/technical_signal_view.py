@@ -1,0 +1,78 @@
+import pandas as pd
+import streamlit as st
+import yfinance as yf
+from modules.technical_signal_engine import analyze
+
+@st.cache_data(ttl=900, show_spinner=False)
+def load_bars(ticker):
+    # Conservative: exclude today's exchange-local bar even after close.
+    stock = yf.Ticker(ticker)
+    bars = stock.history(period="2y",interval="1d",auto_adjust=True)
+    if bars.empty or bars.index.tz is None:
+        return pd.DataFrame()
+    today = pd.Timestamp.now(tz=bars.index.tz).date()
+    bars = bars[bars.index.date < today]
+    if bars.empty or (today-bars.index[-1].date()).days>5:
+        return pd.DataFrame()
+    return bars
+
+def select_tickers(watchlist):
+    if watchlist is None or watchlist.empty:
+        return [], []
+    col = next((c for c in ("Yahoo_Ticker","Ticker") if c in watchlist),None)
+    if col is None:
+        return [], ["Watchlist mangler Yahoo_Ticker eller Ticker."]
+    raw = [str(x).strip().upper() for x in watchlist[col].dropna() if str(x).strip()]
+    unique = list(dict.fromkeys(raw))
+    notes = []
+    if len(raw)!=len(unique):
+        notes.append("Dubletter ignoreres.")
+    if len(unique)!=5:
+        notes.append("Angiv fem unikke tickere i Excel Watchlist. Kun de første fem analyseres.")
+    return unique[:5],notes
+
+def render_technical_radar(watchlist):
+    st.subheader("Teknisk Signal Radar")
+    st.caption("Eksperimentel analyse • justerede dagskurser • dagens bar udelades konservativt • ingen handelsordrer")
+    tickers,notes=select_tickers(watchlist)
+    for note in notes:
+        st.warning(note)
+    if not tickers:
+        st.info("Tilføj tickere i Watchlist-arket i AI_portfolio.xlsx.")
+        return
+    results={}
+    for ticker in tickers:
+        try:
+            results[ticker]=analyze(load_bars(ticker))
+        except Exception:
+            results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
+    cols=st.columns(4)
+    for col,status in zip(cols,("READY","WATCH","MONITOR","BLOCKED")):
+        col.metric(status,sum(r["status"]==status for r in results.values()))
+    st.dataframe(pd.DataFrame([dict(Ticker=t,Status=r["status"],TSS=round(r["score"],1) if r["score"] is not None else None,Formation=r["formation"],Dato=r.get("date"),Kurs=r.get("price"),Begrundelse=r["reason"]) for t,r in results.items()]),hide_index=True,use_container_width=True)
+    ticker=st.selectbox("Vælg aktie",tickers,key="technical_radar_ticker")
+    r=results[ticker]
+    if "data" not in r:
+        st.warning(r["reason"])
+        return
+    d=r["data"]
+    st.write(r["formation"],r["reason"])
+    if r["level"] is not None:
+        st.write("Teknisk bekræftelsesniveau:",round(r["level"],2))
+    st.line_chart(d[["Close","MA20","MA50"]].tail(120))
+    st.line_chart(d[["RSI"]].tail(120))
+    st.line_chart(d[["MACD","Signal","Histogram"]].tail(120))
+    st.bar_chart(d["Volume"].tail(120))
+    st.dataframe(d[["1W","1M","3M","6M","12M","Acceleration","ATR","RVOL"]].tail(1))
+    st.bar_chart(pd.Series(r["factors"],name="Signalstyrke"))
+    # Reconstruct recent historical changes without using future bars.
+    history=[]
+    previous=None
+    for end in range(max(253,len(d)-59),len(d)+1):
+        item=analyze(d.iloc[:end])
+        key=(item["status"],item["formation"])
+        if key!=previous:
+            history.append({k:item.get(k) for k in ("date","price","status","formation","score")})
+            previous=key
+    st.caption("Rekonstrueret signalhistorik, seneste 60 handelsdage (ikke permanent log).")
+    st.dataframe(pd.DataFrame(history),hide_index=True,use_container_width=True)
