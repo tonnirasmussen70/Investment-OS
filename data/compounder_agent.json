@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T08:17:32+01:00",
+  "generated_at": "2026-12-07T08:50:42+01:00",
   "methodology_version": "7.1",
   "candidates": [
     {
@@ -27,30 +27,6 @@
       ]
     },
     {
-      "ticker": "LITE",
-      "name": "Lumentum Holdings",
-      "agent_score": 98,
-      "agent_confidence": 96,
-      "growth_score": 100,
-      "earnings_score": 100,
-      "momentum_score": 95,
-      "capital_flow_score": 91,
-      "moat_score": 88,
-      "guidance_score": 100,
-      "news_score": 100,
-      "prior_score": 98,
-      "score_change": 0,
-      "is_new": false,
-      "thesis": "FY27 Q1 revenue $1.263bn (+136.5% YoY), non-GAAP operating margin 42.3%; Q2 guidance $1.575-1.625bn and second major NPO/CPO win backed by >$5bn purchase commitments create major optical growth visibility. NVIDIA FY27 Q3 data-center revenue +110% YoY confirms industry demand, not company-specific new orders.",
-      "risk": "Exceptional growth expectations, optical-capacity expansion, customer concentration, and uncertainty around timing/realization of commitments.",
-      "news_classification": "Støj",
-      "sources": [
-        "https://www.investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
-        "https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Results/default.aspx",
-        "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
-      ]
-    },
-    {
       "ticker": "CLS",
       "name": "Celestica",
       "agent_score": 97,
@@ -67,7 +43,7 @@
       "is_new": false,
       "thesis": "Q3 2026 revenue $5.83bn (+83% YoY), adjusted EPS $3.30 (+109%) and 2027 revenue guidance $40bn (+90% on FY2026 outlook) establish a major AI compute/networking hardware ramp; 2027 adjusted operating margin targeted at 9%. Dell Q3 24. november understøtter serverefterspørgslen, men dokumenterer ikke CLS-ordrer.",
       "risk": "$3.45bn equity raise, 2027 capex guidance $1.5-2.0bn, customer concentration and low-margin hardware execution; 2027 projections are management guidance, not realized revenue.",
-      "news_classification": "Relevant",
+      "news_classification": "Støj",
       "sources": [
         "https://celestica.gcs-web.com/node/17881",
         "https://corporate.celestica.com/events/event-details/q3-2026-financial-results-2026-investor-and-analyst-day",
@@ -75,27 +51,26 @@
       ]
     },
     {
-      "ticker": "CRDO",
-      "name": "Credo Technology",
+      "ticker": "MRVL",
+      "name": "Marvell Technology",
       "agent_score": 97,
-      "agent_confidence": 96,
-      "growth_score": 100,
-      "earnings_score": 99,
-      "momentum_score": 88,
-      "capital_flow_score": 86,
+      "agent_confidence": 94,
+      "growth_score": 98,
+      "earnings_score": 96,
+      "momentum_score": 80,
+      "capital_flow_score": 90,
       "moat_score": 96,
       "guidance_score": 99,
-      "news_score": 98,
-      "prior_score": 97,
-      "score_change": 0,
+      "news_score": 100,
+      "prior_score": 96,
+      "score_change": 1,
       "is_new": false,
-      "thesis": "High-growth electrical/optical interconnect platform; November 13 ams OSRAM disclosure confirms participation in Credo-led micro-emitter optics standardization and Active Light Cable demonstration, a technical ecosystem signal not yet monetized.",
-      "risk": "Customer concentration, premium valuation, technology adoption risk; demonstration is not commercial revenue.",
-      "news_classification": "Støj",
+      "thesis": "Q3 FY27 revenue $3.155bn +52%, data center +75%, operating cash flow $775.5m; Q4 guide $3.9bn +/-5%. Proposed all-stock Lumentum acquisition, S-4 update Dec 1; FY31 combined non-GAAP EPS target >$35 vs standalone >$30.",
+      "risk": "Merger approval, dilution, integration, ambitious targets; weekly price momentum positive but below SMA50; capital flow not remeasured.",
+      "news_classification": "Teseændrende",
       "sources": [
-        "https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Technology-Group-Holding-Ltd-Reports-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
-        "https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Expands-ZeroFlap-Portfolio-with-224G-Based-1-6T-Optical-Transceivers-Addressing-the-Growing-Demand-for-AI-Network-Infrastructure/",
-        "https://ams-osram.com/news/press-releases/q3-2026-results"
+        "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm",
+        "https://www.market-wrap.com/daily-wrap/2026-12-04/"
       ]
     },
     {
@@ -192,29 +167,6 @@
       ]
     },
     {
-      "ticker": "MRVL",
-      "name": "Marvell Technology",
-      "agent_score": 96,
-      "agent_confidence": 95,
-      "growth_score": 94,
-      "earnings_score": 93,
-      "momentum_score": 94,
-      "capital_flow_score": 90,
-      "moat_score": 96,
-      "guidance_score": 97,
-      "news_score": 97,
-      "prior_score": 96,
-      "score_change": 0,
-      "is_new": false,
-      "thesis": "Investor Day expanded long-term AI custom silicon and connectivity opportunity; very ambitious 2031 targets require reverse-DCF and execution checks.",
-      "risk": "Hyperscaler concentration and long-dated custom-silicon expectations create execution and valuation risk.",
-      "news_classification": "Støj",
-      "sources": [
-        "https://investor.marvell.com/news-events/press-releases/detail/1034/marvell-to-showcase-industry-first-2nm-optical-technology-demos-for-ai-data-center-infrastructure-at-ecoc-2026",
-        "https://investor.marvell.com/news-events/press-releases"
-      ]
-    },
-    {
       "ticker": "BESI.AS",
       "name": "BE Semiconductor Industries",
       "agent_score": 95,
@@ -280,6 +232,54 @@
       "news_classification": "Støj",
       "sources": [
         "https://www.soitec.com/home/group/corporate/newsroom/press-releases/content/2026/11/18/soitec-reports-second-quarter-revenue-and-half-year-results-of-fiscal-year-2027"
+      ]
+    },
+    {
+      "ticker": "LITE",
+      "name": "Lumentum Holdings",
+      "agent_score": 94,
+      "agent_confidence": 94,
+      "growth_score": 100,
+      "earnings_score": 100,
+      "momentum_score": 95,
+      "capital_flow_score": 91,
+      "moat_score": 88,
+      "guidance_score": 100,
+      "news_score": 100,
+      "prior_score": 98,
+      "score_change": -4,
+      "is_new": false,
+      "thesis": "Prior strong FY27 Q1 operating results remain relevant, but proposed all-stock acquisition by Marvell announced Nov 1 and updated Dec 1 changes standalone equity thesis; expected closing by end 2027 is conditional.",
+      "risk": "Merger spread, MRVL share price, regulatory approval and integration; standalone fair value is insufficient.",
+      "news_classification": "Teseændrende",
+      "sources": [
+        "https://www.investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx",
+        "https://investor.lumentum.com/financial-news-releases/news-details/2026/Lumentum-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Results/default.aspx",
+        "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+        "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm"
+      ]
+    },
+    {
+      "ticker": "CRDO",
+      "name": "Credo Technology",
+      "agent_score": 94,
+      "agent_confidence": 94,
+      "growth_score": 100,
+      "earnings_score": 98,
+      "momentum_score": 55,
+      "capital_flow_score": 86,
+      "moat_score": 96,
+      "guidance_score": 94,
+      "news_score": 98,
+      "prior_score": 97,
+      "score_change": -3,
+      "is_new": false,
+      "thesis": "Dec 1 Q2 FY27 revenue $540.2m +101.5% YoY; Q3 guide $645–655m; non-GAAP gross margin 67.6% with next quarter 65–67%. Strong growth but margin pressure and weak price momentum.",
+      "risk": "Customer concentration, optical ramp margins, sharp share price weakness; actual institutional flows not measured.",
+      "news_classification": "Relevant",
+      "sources": [
+        "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001807794/69ad4684-3baa-4eef-869c-a08a1c10ae28.pdf#page=4",
+        "https://seekingalpha.com/news/4679589-credo-technology-group-slides-11-percent-amid-broad-technology-sector-weakness"
       ]
     },
     {
@@ -363,12 +363,12 @@
       "moat_score": 94,
       "guidance_score": 97,
       "news_score": 98,
-      "prior_score": 90,
-      "score_change": 4,
+      "prior_score": 94,
+      "score_change": 0,
       "is_new": false,
       "thesis": "Forsinket indarbejdelse af Q3-regnskab 9. november: omsætning $410m (+88% YoY), Q4 guidance $430–450m, non-GAAP driftsmargin 33,5–34,5%. Rekord i advanced nodes og packaging.",
       "risk": "Cyklisk capex, integration og kapitalallokering ved 27% ejerandel i Rigaku; momentum og kapitalflow ikke genmålt.",
-      "news_classification": "Teseændrende",
+      "news_classification": "Støj",
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/704532/000119312526453582/onto-ex99_1.htm"
       ]
@@ -385,12 +385,12 @@
       "moat_score": 85,
       "guidance_score": 99,
       "news_score": 99,
-      "prior_score": null,
-      "score_change": null,
-      "is_new": true,
+      "prior_score": 94,
+      "score_change": 0,
+      "is_new": false,
       "thesis": "Q3 FY27 revenue +103%, AI servers +291%, AI backlog $132.3bn; FY27 revenue guidance $202bn. Moden benchmark for AI rack integration.",
       "risk": "Memory costs, customer financing, hardware competition and order conversion; momentum and capital flow provisional qualitative estimates, not measured flows.",
-      "news_classification": "Teseændrende",
+      "news_classification": "Støj",
       "sources": [
         "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
         "https://www.reuters.com/business/dell-lifts-annual-forecasts-after-record-quarter-surging-ai-server-demand-2026-11-24/"
@@ -442,26 +442,26 @@
       ]
     },
     {
-      "ticker": "LSCC",
-      "name": "Lattice Semiconductor",
-      "agent_score": 92,
-      "agent_confidence": 89,
-      "growth_score": 99,
-      "earnings_score": 93,
-      "momentum_score": 74,
-      "capital_flow_score": 73,
-      "moat_score": 92,
-      "guidance_score": 98,
-      "news_score": 99,
-      "prior_score": 92,
-      "score_change": 0,
-      "is_new": false,
-      "thesis": "Q3 revenue $291m (+118% YoY) and Q4 outlook ~$335m; FPGA revenue grew ~90%, but consolidated growth also includes acquired AMI, making organic growth reconciliation essential.",
-      "risk": "Acquisition-driven comparability, integration, dilution, and low GAAP net margin (3.9%) despite high non-GAAP profitability.",
-      "news_classification": "Støj",
+      "ticker": "RBRK",
+      "name": "Rubrik",
+      "agent_score": 93,
+      "agent_confidence": 85,
+      "growth_score": 92,
+      "earnings_score": 85,
+      "momentum_score": 65,
+      "capital_flow_score": 50,
+      "moat_score": 90,
+      "guidance_score": 95,
+      "news_score": 96,
+      "prior_score": null,
+      "score_change": null,
+      "is_new": true,
+      "thesis": "Nov 30 Q3 FY27 subscription ARR $1.78bn and revenue $461.5m both +32% YoY; FCF margin 21%; guidance raised. Cyber resilience and recurring revenue diversify hardware exposure.",
+      "risk": "Growth deceleration concerns, stock-based compensation and competition; momentum qualitative, capital flow neutral placeholder, not measured.",
+      "news_classification": "Relevant",
       "sources": [
-        "https://latticesemi.gcs-web.com/news-releases/news-release-details/lattice-semiconductor-reports-record-3q26-revenue-118-yoy",
-        "https://latticesemi.gcs-web.com/news-releases/news-release-details/lattice-semiconductor-reports-record-2q26-revenue-62-yoy"
+        "https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Reports-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx",
+        "https://www.tradingview.com/news/seekingalpha%3A9c496740e094b%3A0-rubrik-tumbles-due-to-slight-slowdown-in-revenue-growth-analysts/"
       ]
     }
   ]
