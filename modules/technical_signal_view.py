@@ -43,86 +43,179 @@ def select_tickers(watchlist):
 
 def render_technical_radar(watchlist):
     st.subheader("Teknisk Signal Radar")
-    st.caption("Eksperimentel analyse • justerede dagskurser • dagens bar kræver verificeret sessionslukning • ingen handelsordrer")
-    tickers,notes=select_tickers(watchlist)
+    st.caption(
+        "Kompakt overblik over tekniske anbefalinger og prisniveauer · "
+        "justerede dagskurser · ingen handelsordrer"
+    )
+    tickers, notes = select_tickers(watchlist)
     for note in notes:
         st.warning(note)
     if not tickers:
         st.info("Tilføj tickere i Watchlist-arket i AI_portfolio.xlsx.")
         return
+
     with st.expander("Tekniske signalvægte"):
         from modules.technical_signal_engine import WEIGHTS
-        weights = {k: st.number_input(k, min_value=0, max_value=100, value=v, key="radar_weight_"+k) for k,v in WEIGHTS.items()}
+
+        weights = {
+            key: st.number_input(
+                key, min_value=0, max_value=100, value=value,
+                key="radar_weight_" + key,
+            )
+            for key, value in WEIGHTS.items()
+        }
         st.caption("Vægtene normaliseres automatisk og gælder denne session.")
     if not sum(weights.values()):
         st.warning("Mindst én signalvægt skal være positiv.")
         return
-    results={}
+
+    results = {}
     for ticker in tickers:
         try:
-            results[ticker]=analyze(load_bars(ticker), weights)
+            results[ticker] = analyze(load_bars(ticker), weights)
         except Exception:
-            results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
-    labels={"READY":"🟢 READY","WATCH":"🟠 WATCH","MONITOR":"⚪ MONITOR","NO SIGNAL":"⚪ NO SIGNAL","BLOCKED":"🔴 BLOCKED"}
-    ranked=sorted(results, key=lambda t: results[t]["score"] if results[t]["score"] is not None else -1, reverse=True)
-    cols=st.columns(4)
-    for col,status in zip(cols,("READY","WATCH","MONITOR","BLOCKED")):
-        col.metric(status,sum(r["status"]==status for r in results.values()))
-    header=st.columns([1,2,2,1.5])
-    for col,label in zip(header,("Aktie","Signaltype","Styrke / 100","Status")):
-        col.markdown("**"+label+"**")
-    for t in ranked:
-        item=results[t]
-        cols=st.columns([1,2,2,1.5])
-        cols[0].write(t)
-        cols[1].write(item["formation"])
-        score=item["score"]
-        if score is None:
-            cols[2].write("—")
+            results[ticker] = dict(
+                status="BLOCKED", score=None, formation="—",
+                reason="Data kunne ikke hentes eller beregnes",
+            )
+
+    recommendations = {
+        "READY": "Købskandidat",
+        "WATCH": "Afvent bekræftelse",
+        "MONITOR": "Overvåg",
+        "NO SIGNAL": "Intet købssignal",
+        "BLOCKED": "Data utilstrækkelige",
+    }
+    status_labels = {
+        "READY": "🟢 READY",
+        "WATCH": "🟠 WATCH",
+        "MONITOR": "⚪ MONITOR",
+        "NO SIGNAL": "⚪ NO SIGNAL",
+        "BLOCKED": "🔴 BLOCKED",
+    }
+
+    def price_text(value):
+        if value is None or pd.isna(value):
+            return "—"
+        return f"{float(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+    rows = []
+    ranked = sorted(
+        results,
+        key=lambda ticker: (
+            results[ticker]["score"]
+            if results[ticker]["score"] is not None
+            else -1
+        ),
+        reverse=True,
+    )
+    for ticker in ranked:
+        item = results[ticker]
+        data = item.get("data")
+        latest = data.iloc[-1] if data is not None and not data.empty else None
+        previous = data.iloc[-21:-1] if data is not None and len(data) > 1 else pd.DataFrame()
+        support = float(previous["Low"].min()) if not previous.empty else None
+        resistance = float(previous["High"].max()) if not previous.empty else None
+        close = float(latest["Close"]) if latest is not None else None
+        atr = float(latest["ATR"]) if latest is not None and pd.notna(latest["ATR"]) else None
+        level = item.get("level")
+
+        if item["status"] == "READY":
+            entry = close
+        elif item["status"] == "WATCH":
+            entry = float(level) if level is not None else None
         else:
-            cols[2].progress(float(score)/100,text=f"{score:.1f}")
-        cols[3].write(labels.get(item["status"],item["status"]))
-    st.divider()
+            entry = None
+        target = entry + 2 * atr if entry is not None and atr is not None else None
+
+        rows.append({
+            "Aktie": ticker,
+            "Anbefaling": recommendations.get(item["status"], item["status"]),
+            "Signaltype": item.get("formation", "—"),
+            "Styrke / 100": round(float(item["score"]), 1) if item["score"] is not None else "—",
+            "Kurs": price_text(close),
+            "Entry": price_text(entry),
+            "Target": price_text(target),
+            "Modstand": price_text(resistance),
+            "Støtte": price_text(support),
+            "Status": status_labels.get(item["status"], item["status"]),
+            "Dato": item.get("date", "—"),
+        })
+
+    counts = {status: sum(item["status"] == status for item in results.values()) for status in recommendations}
+    metrics = st.columns(4)
+    metrics[0].metric("Købskandidater", counts["READY"])
+    metrics[1].metric("Afvent bekræftelse", counts["WATCH"])
+    metrics[2].metric("Overvåg", counts["MONITOR"])
+    metrics[3].metric("Ingen data", counts["BLOCKED"])
+
+    st.dataframe(
+        pd.DataFrame(rows),
+        hide_index=True,
+        use_container_width=True,
+    )
+    st.caption(
+        "Entry for READY er seneste afsluttede kurs; for WATCH er det "
+        "formationens bekræftelsesniveau. Target er et teknisk estimat på "
+        "+2 ATR fra entry. Støtte og modstand viser laveste/l højeste "
+        "observerede niveau i de foregående 20 handelsdage. Niveauerne er "
+        "referencepunkter, ikke kursløfter."
+    )
+
     try:
-        observations = record_observations(Path(".technical_radar_history/technical_signals.json"), results, weights)
+        observations = record_observations(
+            Path(".technical_radar_history/technical_signals.json"),
+            results,
+            weights,
+        )
     except (OSError, ValueError) as exc:
         st.warning(f"Signalhistorik kunne ikke gemmes: {exc}")
     else:
         with st.expander("Observeret signalhistorik (lokal)"):
             observed = pd.DataFrame(observations)
-            st.dataframe(observed, hide_index=True)
-            st.download_button("Eksportér observeret historik", observed.to_csv(index=False), file_name="technical_observations.csv", mime="text/csv")
-    ticker=st.selectbox("Vælg aktie",tickers,key="technical_radar_ticker")
-    r=results[ticker]
-    if "data" not in r:
-        st.warning(r["reason"])
+            st.dataframe(observed, hide_index=True, use_container_width=True)
+            st.download_button(
+                "Eksportér observeret historik",
+                observed.to_csv(index=False),
+                file_name="technical_observations.csv",
+                mime="text/csv",
+            )
+
+    ticker = st.selectbox("Vælg aktie for signalets detaljer", tickers, key="technical_radar_ticker")
+    item = results[ticker]
+    if "data" not in item:
+        st.warning(item["reason"])
         return
-    d=r["data"]
-    st.write(r["formation"],r["reason"])
-    if r["level"] is not None:
-        st.write("Teknisk bekræftelsesniveau:",round(r["level"],2))
-    st.markdown("**Signalets komponenter**")
-    for name,value in r["factors"].items():
-        left,right=st.columns([1,3])
-        left.write(name)
-        right.progress(float(value)/100,text=f"{value:.0f}/100")
-    with st.expander("Tekniske grafer og nøgletal"):
-        st.line_chart(d[["Close","MA20","MA50"]].tail(120))
-        st.line_chart(d[["RSI"]].tail(120))
-        st.line_chart(d[["MACD","Signal","Histogram"]].tail(120))
-        st.bar_chart(d["Volume"].tail(120))
-        st.dataframe(d[["1W","1M","3M","6M","12M","Acceleration","ATR","RVOL"]].tail(1))
+
+    with st.expander("Signalets detaljer"):
+        st.write(item["formation"], "·", item["reason"])
+        if item.get("level") is not None:
+            st.write("Formationens bekræftelsesniveau:", price_text(item["level"]))
+        st.markdown("**Signalets komponenter**")
+        for name, value in item["factors"].items():
+            left, right = st.columns([1, 3])
+            left.write(name)
+            right.progress(float(value) / 100, text=f"{value:.0f}/100")
+
     with st.expander("Rekonstrueret signalhistorik"):
-        # Reconstruct recent historical changes without using future bars.
-        history=[]
-        previous=None
-        for end in range(max(253,len(d)-59),len(d)+1):
-            item=analyze(d.iloc[:end], weights)
-            key=(item["status"],item["formation"])
-            if key!=previous:
-                history.append({k:item.get(k) for k in ("date","price","status","formation","score")})
-                previous=key
-        st.caption("Rekonstrueret signalhistorik, seneste 60 handelsdage (ikke permanent log).")
+        history = []
+        previous_state = None
+        data = item["data"]
+        for end in range(max(253, len(data) - 59), len(data) + 1):
+            historical_item = analyze(data.iloc[:end], weights)
+            state = (historical_item["status"], historical_item["formation"])
+            if state != previous_state:
+                history.append({
+                    key: historical_item.get(key)
+                    for key in ("date", "price", "status", "formation", "score")
+                })
+                previous_state = state
+        st.caption("Rekonstrueret historik for de seneste 60 handelsdage.")
         history_df = pd.DataFrame(history)
-        st.dataframe(history_df,hide_index=True,use_container_width=True)
-        st.download_button("Download signalhistorik (CSV)", history_df.to_csv(index=False), file_name=f"technical_{ticker}.csv", mime="text/csv")
+        st.dataframe(history_df, hide_index=True, use_container_width=True)
+        st.download_button(
+            "Download signalhistorik (CSV)",
+            history_df.to_csv(index=False),
+            file_name=f"technical_{ticker}.csv",
+            mime="text/csv",
+        )
