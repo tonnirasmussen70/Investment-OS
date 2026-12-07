@@ -69,6 +69,7 @@ from modules.rebalance_engine import build_rebalance_plan
 from modules.risk_engine import build_stop_loss_table, stop_loss_summary
 from modules.snapshot_engine import write_portfolio_snapshot
 from modules.smart_money_view import render_smart_money
+from modules.technical_signal_view import render_technical_radar
 from modules.settings_state import reset_model_settings_state, reset_weight_settings
 from modules.styling import table_style
 from modules.watchlist_engine import (
@@ -672,7 +673,7 @@ tabs = st.tabs([
     "🩺 Portfolio Doctor",
     "🎯 Opportunities",
     "🚀 Emerging Compounders",
-    "👀 Watchlist",
+    "📡 Teknisk Signal Radar",
     "⚙️ Settings",
     "💼 Smart Money",
 ])
@@ -1534,20 +1535,7 @@ with tab_compounders:
     render_etf_candidates(st)
 
 with tab_watchlist:
-    st.subheader("Watchlist")
-    if watchlist_error:
-        st.warning(watchlist_error)
-    elif watchlist_result is None or watchlist_result.data.empty:
-        st.info("Watchlist er tom.")
-    else:
-        w1, w2, w3 = st.columns(3)
-        w1.metric("Kandidater", watchlist_metrics["Count"])
-        w2.metric("AI ≥ 80%", watchlist_metrics["High_Confidence"])
-        w3.metric("Topkandidat", watchlist_metrics["Top_Candidate"] or "N/A")
-        for note in watchlist_result.notes:
-            st.warning(note)
-        watchlist_table = format_watchlist_table(watchlist_result)
-        st.dataframe(table_style(watchlist_table), use_container_width=True, hide_index=True, height=no_scroll_height(watchlist_table))
+    render_technical_radar(model.watchlist)
 
 with tab_settings:
     st.subheader("Settings")

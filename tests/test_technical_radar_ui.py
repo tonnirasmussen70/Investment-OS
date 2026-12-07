@@ -1,0 +1,18 @@
+from streamlit.testing.v1 import AppTest
+
+def test_radar_render(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    app = AppTest.from_string("""
+import numpy as np
+import pandas as pd
+from modules import technical_signal_view as radar
+c=np.arange(100.,400.)
+bars=pd.DataFrame(dict(Open=c,High=c+1,Low=c-1,Close=c,Volume=1000.),index=pd.bdate_range("2024-01-01",periods=len(c)))
+radar.load_bars=lambda ticker: bars
+radar.render_technical_radar(pd.DataFrame({"Yahoo_Ticker":["AAA","BBB","CCC","DDD","EEE"]}))
+""", default_timeout=60).run()
+    assert not app.exception
+    assert list(app.selectbox[0].options)==["AAA","BBB","CCC","DDD","EEE"]
+    app.selectbox[0].select("CCC").run()
+    assert not app.exception
+    assert app.selectbox[0].value=="CCC"
