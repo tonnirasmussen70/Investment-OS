@@ -63,11 +63,10 @@ def render_technical_radar(watchlist):
             results[ticker]=analyze(load_bars(ticker), weights)
         except Exception:
             results[ticker]=dict(status="BLOCKED",score=None,formation="—",reason="Data kunne ikke hentes eller beregnes")
-    colors={"READY":"#16a34a","WATCH":"#d97706","MONITOR":"#64748b","NO SIGNAL":"#64748b","BLOCKED":"#dc2626"}
     labels={"READY":"🟢 READY","WATCH":"🟠 WATCH","MONITOR":"⚪ MONITOR","NO SIGNAL":"⚪ NO SIGNAL","BLOCKED":"🔴 BLOCKED"}
     ranked=sorted(results, key=lambda t: results[t]["score"] if results[t]["score"] is not None else -1, reverse=True)
-    cols=st.columns(3)
-    for col,status in zip(cols,("READY","WATCH","MONITOR")):
+    cols=st.columns(4)
+    for col,status in zip(cols,("READY","WATCH","MONITOR","BLOCKED")):
         col.metric(status,sum(r["status"]==status for r in results.values()))
     header=st.columns([1,2,2,1.5])
     for col,label in zip(header,("Aktie","Signaltype","Styrke / 100","Status")):
