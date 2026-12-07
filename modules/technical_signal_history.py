@@ -13,9 +13,9 @@ def record_observations(path, results, weights):
     for ticker,r in results.items():
         if not r.get("date") or r["status"]=="BLOCKED":
             continue
-        row=dict(ticker=ticker,weights=dict(weights),**{k:r.get(k) for k in ("date","price","status","formation","score")})
+        row=dict(ticker=ticker,weights=dict(weights),**{k:r.get(k) for k in ("date","price","status","formation","phase","score")})
         prior=next((x for x in reversed(records) if x["ticker"]==ticker and x.get("weights")==weights),None)
-        if prior and (prior["status"],prior["formation"])==(row["status"],row["formation"]):
+        if prior and (prior["status"],prior["formation"],prior.get("phase"))==(row["status"],row["formation"],row["phase"]):
             continue
         if row not in records:
             records.append(row)
