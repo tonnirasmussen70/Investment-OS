@@ -30,7 +30,7 @@ def fixture_snapshot() -> dict:
     return {
         "schema_version": "2.0",
         "run_id": "ios-test-run",
-        "app_version": "7.3.3",
+        "app_version": "7.4.0",
         "generated_at": "2026-09-13T13:30:00+02:00",
         "source": {"commit_sha": "abc123", "portfolio_file_sha256": "hash"},
         "portfolio": {
@@ -156,7 +156,7 @@ class JarvisApiContractTests(unittest.TestCase):
         self.assertEqual(signal["decision"]["confidence"], source["AI_Confidence"])
         self.assertEqual(signal["generated_at"], result["as_of"])
         self.assertFalse(result["authority"]["calculation_performed_by_api"])
-        self.assertEqual(result["authority"]["ruleset_version"], "7.3.3")
+        self.assertEqual(result["authority"]["ruleset_version"], "7.4.0")
         self.assertEqual(result["source"]["snapshot_schema_version"], "2.0")
         self.assertEqual(result["decision_queue"], snapshot["decision_queue"])
         self.assertEqual(json.dumps(snapshot, sort_keys=True), before)
