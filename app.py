@@ -81,7 +81,7 @@ from modules.version import APP_VERSION
 
 
 st.set_page_config(
-    page_title="Investment OS 7.3.3",
+    page_title="Investment OS 7.4.0",
     page_icon="📈",
     layout="wide",
 )
