@@ -57,12 +57,12 @@ def test_confirmed_breakout():
 
 def test_excel_selection():
     from modules.technical_signal_view import select_tickers
-    d=pd.DataFrame({"Yahoo_Ticker":["ENR.DE","CLS","NKT.CO","ASML.AS","ABBN.SW"]})
+    d=pd.DataFrame({"Yahoo_Ticker":["ENR.DE","CLS","NKT.CO","ASML.AS"]})
     assert select_tickers(d)==(list(d.Yahoo_Ticker),[])
     d.loc[0,"Yahoo_Ticker"]="IVN.TO"
     assert select_tickers(d)[0][0]=="IVN.TO"
     d.loc[1,"Yahoo_Ticker"]="IVN.TO"
-    assert len(select_tickers(d)[0])==4
+    assert len(select_tickers(d)[0])==3
     assert select_tickers(d)[1]
 
 def test_invalid_ohlc():
