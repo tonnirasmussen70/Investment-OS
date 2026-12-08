@@ -14,7 +14,9 @@ radar.render_technical_radar(pd.DataFrame({"Yahoo_Ticker":["AAA","BBB","CCC","DD
 """, default_timeout=60).run()
     assert not app.exception
     assert not app.warning
-    assert (tmp_path / ".technical_radar_history" / "technical_signals.json").is_file()
-    headings = {element.value for element in app.markdown}
-    assert {f"## {ticker}" for ticker in ("AAA", "BBB", "CCC", "DDD")} <= headings
-    assert any("Afventer teknisk bekræftelse" in element.value for element in app.caption)
+    rendered = "\n".join(element.value for element in app.markdown)
+    assert all(ticker in rendered for ticker in ("AAA", "BBB", "CCC", "DDD"))
+    assert "radar-card" in rendered
+    assert "Signalets detaljer" not in rendered
+    assert "Rekonstrueret signalhistorik" not in rendered
+    assert not (tmp_path / ".technical_radar_history" / "technical_signals.json").exists()

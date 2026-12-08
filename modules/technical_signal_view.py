@@ -1,6 +1,5 @@
 import pandas as pd
-from pathlib import Path
-from modules.technical_signal_history import record_observations
+from html import escape as escape_html
 import streamlit as st
 import yfinance as yf
 from modules.technical_signal_engine import analyze
@@ -44,8 +43,7 @@ def select_tickers(watchlist):
 def render_technical_radar(watchlist):
     st.subheader("Teknisk Signal Radar")
     st.caption(
-        "Tekniske signaler pr. aktie · justerede dagskurser · "
-        "prisniveauer er referencepunkter, ikke handelsordrer"
+        "Justerede dagskurser · prisniveauer er referencepunkter, ikke handelsordrer"
     )
     tickers, notes = select_tickers(watchlist)
     for note in notes:
@@ -166,7 +164,79 @@ def render_technical_radar(watchlist):
         reverse=True,
     )
 
-    observations = []
+    st.markdown(
+        """
+        <style>
+        .radar-card {
+            box-sizing: border-box;
+            background: #25272b;
+            border: 1px solid #303238;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 0 0 10px 0;
+            color: #f5f6f7;
+        }
+        .radar-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            border-bottom: 1px solid #41434a;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+        .radar-company { font-size: 19px; line-height: 1.15; font-weight: 700; }
+        .radar-ticker { color: #aeb4bf; font-size: 11px; margin-top: 3px; }
+        .radar-status {
+            white-space: nowrap;
+            border-radius: 12px;
+            background: #38312d;
+            color: #ff6d00;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .radar-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            border-bottom: 1px solid #41434a;
+            padding: 2px 0 9px;
+            margin-bottom: 9px;
+        }
+        .radar-label { color: #aeb4bf; font-size: 11px; }
+        .radar-signal { color: #f5f6f7; font-size: 17px; font-weight: 700; margin-top: 3px; }
+        .radar-score { font-size: 19px; font-weight: 700; margin: 2px 0 4px; }
+        .radar-track { height: 6px; background: #3a3c42; border-radius: 5px; overflow: hidden; }
+        .radar-fill { height: 100%; border-radius: 5px; }
+        .radar-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .radar-metric {
+            min-height: 68px;
+            box-sizing: border-box;
+            background: #202226;
+            border-radius: 10px;
+            padding: 8px 9px;
+        }
+        .radar-value { font-size: 21px; line-height: 1.15; font-weight: 700; margin-top: 6px; }
+        .radar-hint { color: #aeb4bf; font-size: 10px; margin-top: 4px; }
+        .radar-action {
+            border-top: 1px solid #41434a;
+            margin-top: 9px;
+            padding-top: 7px;
+            color: #e8e9eb;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        .radar-action strong { color: #aeb4bf; font-size: 10px; }
+        @media (max-width: 700px) {
+            .radar-company { font-size: 16px; }
+            .radar-value { font-size: 18px; }
+            .radar-metric { min-height: 62px; }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     for index in range(0, len(ranked), 2):
         columns = st.columns(2)
         for slot, ticker in enumerate(ranked[index:index + 2]):
@@ -204,7 +274,7 @@ def render_technical_radar(watchlist):
                     if target is not None and entry is not None and entry > 0
                     else None
                 )
-                status_text, status_icon = recommendation.get(
+                status_text, _ = recommendation.get(
                     item["status"], (item["status"], "⚪")
                 )
                 company, venue, currency = identity(ticker)
@@ -212,122 +282,63 @@ def render_technical_radar(watchlist):
                     item.get("formation", "—"), item.get("formation", "—")
                 )
                 score = item.get("score")
+                phase = item.get("phase", "WAITING")
+                score_color = (
+                    "#00c853" if item["status"] == "READY"
+                    else "#ff6d00" if item["status"] == "WATCH"
+                    else "#f44336" if item["status"] == "BLOCKED"
+                    else "#d7d9de"
+                )
+                score_value = (
+                    f"{float(score):.0f} / 100" if score is not None else "—"
+                )
+                score_fill = (
+                    min(100, max(0, float(score))) if score is not None else 0
+                )
+                if item["status"] == "READY":
+                    action_text = "Setup bekræftet. Kontrollér entry og stop før en eventuel handel."
+                elif item["status"] == "WATCH" and phase == "EARLY_REVERSAL":
+                    action_text = "Afvent dagslukning og volumen. Overvej først entry ved bekræftet brud."
+                elif item["status"] == "WATCH":
+                    action_text = "Afvent teknisk bekræftelse før en eventuel entry."
+                elif item["status"] == "BLOCKED":
+                    action_text = "Ingen vurdering: kontrollér datagrundlaget."
+                else:
+                    action_text = "Afvent nyt signal, og følg støtte og modstand."
 
-                with st.container(border=True):
-                    heading = st.columns([5, 1])
-                    heading[0].markdown(f"## {company}")
-                    heading[0].caption(f"{ticker} · {venue} · {currency}")
-                    heading[1].markdown(f"**{status_icon} {status_text}**")
-                    st.divider()
-
-                    signal_columns = st.columns(2)
-                    signal_columns[0].caption("Signaltype")
-                    signal_columns[0].markdown(f"### {signal_type}")
-                    signal_columns[0].caption(item.get("reason", ""))
-                    phase = item.get("phase", "WAITING")
-                    if phase == "EARLY_REVERSAL":
-                        st.warning("Tidlig vending · RSI/dobbeltbund er et observationssignal, ikke et købssignal.")
-                    elif phase == "POSITIVE_MOMENTUM":
-                        st.success("Positivt momentum bekræftet · optrend, positivt 1W/1M-momentum og kurs over MA20.")
-                    elif phase == "CONFIRMED_PATTERN":
-                        st.info("Formation bekræftet · kontrollér fortsat trend og signalstyrke.")
-                    else:
-                        st.caption(phase_names.get(phase, phase_names["WAITING"]))
-                    signal_columns[1].caption("Signalstyrke")
-                    signal_columns[1].markdown(
-                        f"## {float(score):.0f} / 100" if score is not None else "## —"
+                def metric_box(label, value, color, hint=""):
+                    return (
+                        '<div class="radar-metric">'
+                        f'<div class="radar-label">{escape_html(label)}</div>'
+                        f'<div class="radar-value" style="color:{color}">{escape_html(value)}</div>'
+                        f'<div class="radar-hint">{escape_html(hint)}</div>'
+                        "</div>"
                     )
-                    if score is not None:
-                        signal_columns[1].progress(
-                            min(1.0, max(0.0, float(score) / 100)),
-                        )
-                    st.divider()
 
-                    row = st.columns(2)
-                    row[0].metric("Entry-kurs", price_text(entry, currency))
-                    row[1].metric("Target-kurs", price_text(target, currency))
-                    row[0].caption(entry_note)
-                    row[1].caption("Teoretisk kursmål · 3 × ATR(14)")
-
-                    row = st.columns(2)
-                    row[0].metric("Modstand", price_text(resistance, currency))
-                    row[1].metric("Støtte", price_text(support, currency))
-
-                    row = st.columns(2)
-                    row[0].metric(
-                        "Afkastpotentiale fra entry",
-                        f"{upside:+.1f} %" if upside is not None else "—",
-                    )
-                    row[1].metric("Stop-loss – eksempel", price_text(stop_loss, currency))
-                    if target is not None and stop_loss is not None:
-                        st.caption(
-                            "Referenceberegning: stop-loss 1 × ATR under entry og "
-                            "target 3 × ATR over entry · Risk/Reward 1:3,0. "
-                            "Ved AFVENT/OVERVÅG er entry et betinget niveau, ikke et købssignal."
-                        )
-                    else:
-                        st.caption("Prisniveauer beregnes ikke, når datagrundlaget er utilstrækkeligt.")
-
-                    with st.expander("Signalets detaljer"):
-                        st.write(item.get("reason", ""))
-                        if level is not None:
-                            st.write("Formationens niveau:", price_text(level, currency))
-                        if item.get("factors"):
-                            st.markdown("**Signalets komponenter**")
-                            for name, value in item["factors"].items():
-                                left, right = st.columns([1, 3])
-                                left.write(name)
-                                right.progress(
-                                    min(1.0, max(0.0, float(value) / 100)),
-                                    text=f"{value:.0f}/100",
-                                )
-
-                    if data is not None and not data.empty:
-                        history = []
-                        previous_state = None
-                        for end in range(max(253, len(data) - 59), len(data) + 1):
-                            historical_item = analyze(data.iloc[:end], weights)
-                            state = (
-                                historical_item["status"],
-                                historical_item["formation"],
-                                historical_item.get("phase"),
-                            )
-                            if state != previous_state:
-                                history.append({
-                                    key: historical_item.get(key)
-                                    for key in ("date", "price", "status", "formation", "phase", "score")
-                                })
-                                previous_state = state
-                        with st.expander("Rekonstrueret signalhistorik"):
-                            st.caption("Rekonstrueret historik for de seneste 60 handelsdage.")
-                            history_df = pd.DataFrame(history)
-                            st.dataframe(
-                                history_df,
-                                hide_index=True,
-                                use_container_width=True,
-                            )
-                            st.download_button(
-                                "Download signalhistorik (CSV)",
-                                history_df.to_csv(index=False),
-                                file_name=f"technical_{ticker}.csv",
-                                mime="text/csv",
-                            )
-
-    try:
-        observations = record_observations(
-            Path(".technical_radar_history/technical_signals.json"),
-            results,
-            weights,
-        )
-    except (OSError, ValueError) as exc:
-        st.warning(f"Signalhistorik kunne ikke gemmes: {exc}")
-    else:
-        with st.expander("Observeret signalhistorik (lokal)"):
-            observed = pd.DataFrame(observations)
-            st.dataframe(observed, hide_index=True, use_container_width=True)
-            st.download_button(
-                "Eksportér observeret historik",
-                observed.to_csv(index=False),
-                file_name="technical_observations.csv",
-                mime="text/csv",
-            )
+                card_html = (
+                    '<div class="radar-card">'
+                    '<div class="radar-card-header"><div>'
+                    f'<div class="radar-company">{escape_html(company)}</div>'
+                    f'<div class="radar-ticker">{escape_html(ticker)} · {escape_html(venue)} · {escape_html(currency)}</div>'
+                    '</div>'
+                    f'<span class="radar-status">{escape_html(status_text)}</span></div>'
+                    '<div class="radar-top">'
+                    '<div><div class="radar-label">Signaltype</div>'
+                    f'<div class="radar-signal">{escape_html(signal_type)}</div>'
+                    f'<div class="radar-hint">{escape_html(phase_names.get(phase, phase_names["WAITING"]))}</div></div>'
+                    '<div><div class="radar-label">Signalstyrke</div>'
+                    f'<div class="radar-score" style="color:{score_color}">{escape_html(score_value)}</div>'
+                    '<div class="radar-track"><div class="radar-fill" '
+                    f'style="width:{score_fill}%;background:{score_color}"></div></div></div>'
+                    '</div><div class="radar-metrics">'
+                    + metric_box("Entry-kurs", price_text(entry, currency), "#f5f6f7", entry_note)
+                    + metric_box("Target-kurs", price_text(target, currency), "#00c853", "Teoretisk kursmål · 3 × ATR")
+                    + metric_box("Modstand", price_text(resistance, currency), "#ff6d00")
+                    + metric_box("Støtte", price_text(support, currency), "#f5f6f7")
+                    + metric_box("Afkastpotentiale fra entry", f"{upside:+.1f} %" if upside is not None else "—", "#00c853")
+                    + metric_box("Stop-loss – eksempel", price_text(stop_loss, currency), "#f44336", "Risk/Reward 1:3")
+                    + '</div><div class="radar-action"><strong>Anbefalet handling</strong><br>'
+                    + escape_html(action_text)
+                    + '</div></div>'
+                )
+                st.markdown(card_html, unsafe_allow_html=True)
