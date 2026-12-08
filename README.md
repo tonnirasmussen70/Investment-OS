@@ -274,8 +274,9 @@ som fallback. Dashboardet markerer dette i datakvaliteten.
 
 
 ## Teknisk Signal Radar (eksperimentel B+C)
-Angiv fem unikke Yahoo Finance-tickere i Watchlist-arket i data/AI_portfolio.xlsx.
-Yahoo_Ticker foretrækkes frem for Ticker. Første fem unikke værdier anvendes.
+Angiv fire unikke Yahoo Finance-tickere i Watchlist-arket i data/AI_portfolio.xlsx.
+Yahoo_Ticker foretrækkes frem for Ticker. De fire unikke værdier vises som kort
+i et 2×2-dashboard.
 Fanen viser justerede dagskurser, RSI, MACD, SMA20/50, ATR, relativ volumen,
 momentum og en separat teknisk score. Vægte kan justeres i radarens session.
 Dagens lokale børsbar inkluderes kun efter verificeret ordinær sessionslukning
