@@ -4,6 +4,7 @@ import pandas as pd
 
 WEIGHTS = dict(RSI=20, MACD=20, Trend=20, Pattern=15, Volume=15, Momentum=10)
 
+
 def wilder(series, n=14):
     out = pd.Series(np.nan, index=series.index)
     valid = series.dropna()
@@ -12,6 +13,7 @@ def wilder(series, n=14):
         tail = pd.concat([pd.Series([seed], index=valid.index[n-1:n]), valid.iloc[n:]])
         out.loc[tail.index] = tail.ewm(alpha=1/n, adjust=False).mean()
     return out
+
 
 def indicators(bars):
     d = bars.sort_index().copy()
@@ -32,19 +34,83 @@ def indicators(bars):
     d["Acceleration"] = .5*d["1W"]+.3*d["1M"]-.15*d["3M"]-.05*d["6M"]
     return d
 
+
+def _blocked(reason):
+    return dict(
+        status="BLOCKED",
+        score=None,
+        formation="—",
+        phase="UNAVAILABLE",
+        reason=reason,
+    )
+
+
+def _clean_ohlcv(bars):
+    """Keep only valid daily OHLCV rows and report how many were discarded."""
+    required = ["Open", "High", "Low", "Close", "Volume"]
+    missing = [column for column in required if column not in bars.columns]
+    if missing:
+        return None, 0, f"Yahoo-data mangler OHLCV-felter: {', '.join(missing)}."
+
+    data = bars.copy()
+    for column in required:
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+
+    duplicate_count = int(data.index.duplicated(keep="last").sum())
+    if duplicate_count:
+        data = data.loc[~data.index.duplicated(keep="last")]
+
+    prices = data[["Open", "High", "Low", "Close"]]
+    valid = np.isfinite(data[required].to_numpy(dtype=float)).all(axis=1)
+    valid &= (prices > 0).all(axis=1).to_numpy()
+    valid &= (data["Volume"] >= 0).to_numpy()
+    valid &= (
+        data["High"] >= data[["Open", "Close", "Low"]].max(axis=1)
+    ).to_numpy()
+    valid &= (
+        data["Low"] <= data[["Open", "Close", "High"]].min(axis=1)
+    ).to_numpy()
+
+    invalid_count = int((~valid).sum())
+    data = data.loc[valid].sort_index()
+    discarded_count = duplicate_count + invalid_count
+    return data, discarded_count, None
+
+
 def analyze(bars, weights=None):
-    blocked = dict(status="BLOCKED",score=None,formation="—",phase="UNAVAILABLE",reason="Utilstrækkelige eller ugyldige OHLCV-data")
-    required = ["Open","High","Low","Close","Volume"]
-    if bars is None or len(bars)<253 or not set(required).issubset(bars.columns):
-        return blocked
-    if bars.index.has_duplicates or not np.isfinite(bars[required].to_numpy(dtype=float)).all() or (bars[required[:4]]<=0).any().any() or (bars.Volume<0).any():
-        return blocked
-    if (bars.High < bars[["Open","Close","Low"]].max(axis=1)).any() or (bars.Low > bars[["Open","Close","High"]].min(axis=1)).any():
-        return blocked
-    d = indicators(bars)
+    required = ["Open", "High", "Low", "Close", "Volume"]
+    if bars is None or not isinstance(bars, pd.DataFrame):
+        return _blocked("Yahoo Finance returnerede ikke et OHLCV-datasæt.")
+    if bars.empty:
+        return _blocked("Yahoo Finance returnerede ingen dagsbarer.")
+
+    data, discarded_count, error = _clean_ohlcv(bars)
+    if error:
+        return _blocked(error)
+    if data is None:
+        return _blocked("OHLCV-data kunne ikke klargøres.")
+    if len(data) < 253:
+        detail = (
+            f" {discarded_count} ugyldige eller dublerede barer blev fjernet."
+            if discarded_count
+            else ""
+        )
+        return _blocked(
+            f"Kun {len(data)} gyldige dagsbarer efter datarensning; mindst "
+            f"253 kræves.{detail}"
+        )
+
+    d = indicators(data)
     x,p = d.iloc[-1],d.iloc[-2]
-    if not np.isfinite(x[["RSI","MACD","Signal","MA20","MA50","ATR","RVOL","1W","1M","3M","6M","12M","Acceleration"]].astype(float)).all():
-        return blocked
+    indicator_fields = [
+        "RSI", "MACD", "Signal", "MA20", "MA50", "ATR", "RVOL",
+        "1W", "1M", "3M", "6M", "12M", "Acceleration",
+    ]
+    if not np.isfinite(x[indicator_fields].astype(float)).all():
+        return _blocked(
+            "Indikatorerne kunne ikke beregnes ud fra de seneste gyldige dagsbarer."
+        )
+
     c = d.Close
     cross = x.MACD>x.Signal and p.MACD<=p.Signal
     rising = x.MA50>d.MA50.iloc[-6]
@@ -93,4 +159,7 @@ def analyze(bars, weights=None):
         else "CONFIRMED_PATTERN" if confirmed
         else "WAITING"
     )
-    return dict(status=status,score=score,formation=formation,phase=phase,reason="Formation bekræftet" if confirmed else "Afventer teknisk bekræftelse",level=level,factors=factors,date=str(d.index[-1].date()),price=float(x.Close),data=d)
+    reason = "Formation bekræftet" if confirmed else "Afventer teknisk bekræftelse"
+    if discarded_count:
+        reason += f" · {discarded_count} ugyldige eller dublerede dagsbarer filtreret"
+    return dict(status=status,score=score,formation=formation,phase=phase,reason=reason,level=level,factors=factors,date=str(d.index[-1].date()),price=float(x.Close),data=d)
