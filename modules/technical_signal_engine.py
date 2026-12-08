@@ -46,7 +46,7 @@ def _blocked(reason):
 
 
 def _clean_ohlcv(bars):
-    """Keep only valid daily OHLCV rows and report how many were discarded."""
+    """Filter bad historical OHLCV rows, but never signal from a stale last bar."""
     required = ["Open", "High", "Low", "Close", "Volume"]
     missing = [column for column in required if column not in bars.columns]
     if missing:
@@ -59,26 +59,45 @@ def _clean_ohlcv(bars):
     duplicate_count = int(data.index.duplicated(keep="last").sum())
     if duplicate_count:
         data = data.loc[~data.index.duplicated(keep="last")]
+    data = data.sort_index()
 
     prices = data[["Open", "High", "Low", "Close"]]
-    valid = np.isfinite(data[required].to_numpy(dtype=float)).all(axis=1)
-    valid &= (prices > 0).all(axis=1).to_numpy()
-    valid &= (data["Volume"] >= 0).to_numpy()
-    valid &= (
+    finite = np.isfinite(data[required].to_numpy(dtype=float)).all(axis=1)
+    positive_prices = (prices > 0).all(axis=1).to_numpy()
+    nonnegative_volume = (data["Volume"] >= 0).to_numpy()
+    valid_high = (
         data["High"] >= data[["Open", "Close", "Low"]].max(axis=1)
     ).to_numpy()
-    valid &= (
+    valid_low = (
         data["Low"] <= data[["Open", "Close", "High"]].min(axis=1)
     ).to_numpy()
+    valid = finite & positive_prices & nonnegative_volume & valid_high & valid_low
+
+    if len(data) and not valid[-1]:
+        problems = []
+        if not finite[-1]:
+            problems.append("manglende eller ikke-numeriske OHLCV-værdier")
+        if not positive_prices[-1]:
+            problems.append("ikke-positive kursværdier")
+        if not nonnegative_volume[-1]:
+            problems.append("negativ volumen")
+        if not valid_high[-1] or not valid_low[-1]:
+            problems.append("uoverensstemmende OHLC-kurser")
+        latest = data.index[-1]
+        date = latest.date().isoformat() if hasattr(latest, "date") else str(latest)
+        return (
+            None,
+            duplicate_count + 1,
+            f"Seneste dagsbar ({date}) er ugyldig: {', '.join(problems)}.",
+        )
 
     invalid_count = int((~valid).sum())
-    data = data.loc[valid].sort_index()
+    data = data.loc[valid]
     discarded_count = duplicate_count + invalid_count
     return data, discarded_count, None
 
 
 def analyze(bars, weights=None):
-    required = ["Open", "High", "Low", "Close", "Volume"]
     if bars is None or not isinstance(bars, pd.DataFrame):
         return _blocked("Yahoo Finance returnerede ikke et OHLCV-datasæt.")
     if bars.empty:
