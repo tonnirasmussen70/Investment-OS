@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T18:20:44.184366+00:00",
-  "as_of": "2026-12-09",
-  "cutoff": "2026-09-11",
+  "generated_at": "2026-12-10T20:06:45.758355+00:00",
+  "as_of": "2026-12-10",
+  "cutoff": "2026-09-12",
   "universe": {
     "1736297": "ALAB",
     "6951": "AMAT",
@@ -14,6 +14,7 @@
     "1807794": "CRDO",
     "1571996": "DELL",
     "1408710": "FN",
+    "913290": "FRO",
     "1633978": "LITE",
     "1835632": "MRVL",
     "704532": "ONTO",
@@ -25,103 +26,9 @@
   },
   "unmapped": [
     "MSF",
-    "NKT",
-    "NOVO",
     "VWS"
   ],
   "filings": [
-    {
-      "cik": 820318,
-      "accession": "0000899140-26-001056",
-      "filed": "2026-09-11",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1902257": "Beard Robert P"
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-389488",
-      "filed": "2026-09-11",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1767114": "SL SPV-2, L.P.",
-        "1767115": "SLTA SPV-2, L.P.",
-        "1767116": "SLTA SPV-2 (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-389498",
-      "filed": "2026-09-11",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1552054": "Silver Lake Partners IV, L.P.",
-        "1651403": "Durban Egon",
-        "1672566": "Silver Lake Technology Associates IV, L.P.",
-        "1672568": "SLTA IV (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-389501",
-      "filed": "2026-09-11",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1735863": "Silver Lake Technology Investors V, L.P.",
-        "1737652": "SLTA V (GP), L.L.C.",
-        "1737657": "Silver Lake Technology Associates V, L.P."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-389502",
-      "filed": "2026-09-11",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1672565": "Silver Lake Technology Investors IV, L.P.",
-        "1672566": "Silver Lake Technology Associates IV, L.P.",
-        "1672568": "SLTA IV (GP), L.L.C."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
-    {
-      "cik": 1571996,
-      "accession": "0001193125-26-389503",
-      "filed": "2026-09-11",
-      "form": "4",
-      "original_filed": null,
-      "owners": {
-        "1418226": "Silver Lake Group, L.L.C.",
-        "1651403": "Durban Egon",
-        "1737652": "SLTA V (GP), L.L.C.",
-        "1737657": "Silver Lake Technology Associates V, L.P.",
-        "1737659": "Silver Lake Partners V DE (AIV), L.P."
-      },
-      "plan_10b5_1": false,
-      "rows": []
-    },
     {
       "cik": 1596532,
       "accession": "0001596532-26-000228",
@@ -6061,6 +5968,66 @@
       ]
     },
     {
+      "cik": 883241,
+      "accession": "0001249802-26-000012",
+      "filed": "2026-12-09",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1249802": "DE GEUS AART"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1807794,
+      "accession": "0001628280-26-078122",
+      "filed": "2026-12-09",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1896205": "Lam Yat Tung"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 883241,
+      "accession": "0001652437-26-000012",
+      "filed": "2026-12-09",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1652437": "Kankanwadi Sudhindra"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 883241,
+      "accession": "0001822289-26-000014",
+      "filed": "2026-12-09",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1822289": "Ghazi Sassine"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 883241,
+      "accession": "0001865504-26-000014",
+      "filed": "2026-12-09",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1865504": "Glaser Shelagh"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
       "cik": 928876,
       "accession": "0001976408-26-001040",
       "filed": "2026-12-09",
@@ -6070,6 +6037,18 @@
         "2125353": "Mor Rafy"
       },
       "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1943896,
+      "accession": "0002019143-26-000027",
+      "filed": "2026-12-09",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2019143": "Nithrakashyap Arvind"
+      },
+      "plan_10b5_1": true,
       "rows": []
     },
     {
