@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T20:06:45.758355+00:00",
-  "as_of": "2026-12-10",
-  "cutoff": "2026-09-12",
+  "generated_at": "2026-12-11T21:21:06.294733+00:00",
+  "as_of": "2026-12-11",
+  "cutoff": "2026-09-13",
   "universe": {
     "1736297": "ALAB",
     "6951": "AMAT",
@@ -6071,6 +6071,90 @@
           "ownership": "I"
         }
       ]
+    },
+    {
+      "cik": 1943896,
+      "accession": "0001366050-26-000017",
+      "filed": "2026-12-10",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1366050": "Mhatre Ravi"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1596532,
+      "accession": "0001596532-26-000326",
+      "filed": "2026-12-10",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1605808": "Duda Kenneth"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1408710,
+      "accession": "0001196725-26-000002",
+      "filed": "2026-12-11",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1196725": "ALEXANDER FORBES I J"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1408710,
+      "accession": "0001261146-26-000004",
+      "filed": "2026-12-11",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1261146": "KELLY THOMAS F"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1408710,
+      "accession": "0001270953-26-000002",
+      "filed": "2026-12-11",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1270953": "LEVINSON FRANK H"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1408710,
+      "accession": "0001311326-26-000004",
+      "filed": "2026-12-11",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "1311326": "Bahrami Homa"
+      },
+      "plan_10b5_1": false,
+      "rows": []
+    },
+    {
+      "cik": 1408710,
+      "accession": "0002039552-26-000002",
+      "filed": "2026-12-11",
+      "form": "4",
+      "original_filed": null,
+      "owners": {
+        "2039552": "Dowling Caroline"
+      },
+      "plan_10b5_1": false,
+      "rows": []
     }
   ]
 }
